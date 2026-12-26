@@ -1,7 +1,7 @@
 # Wingspan Companion — Specification
 
 **Site:** https://wingspan.ahzborn.com
-**Status:** Draft v0.5 (2026-12-26). Repo named, fold-over printing dropped, icon set drafted.
+**Status:** Draft v0.6 (2026-12-26). First generated goal batch drafted.
 **Repo:** https://github.com/OsborneSupremacy/wingspan-companion
 **Owner:** Ben Osborne
 
@@ -181,7 +181,10 @@ Release 1 is read-only, so the review process happens in the repo:
 1. **Generate:** Claude writes a batch of goals into `data/goals/drafts/<batch>.json`, using prompt templates in `tools/goal-gen/` and the approved catalog as reference. It aims for gaps in coverage (thin categories, sets with few goals, blue-compatible goals). Each generated goal must have:
    - a short, catchy `cardLabel` that fits on a 1-inch card (fan goals often use a bird idiom as the name, such as "Sitting Duck")
    - `notes` explaining exactly what counts, with edge cases called out
-   - a `measure`, a `tiebreaker` where ties are likely, a `friendlyVariant` where it helps, and an estimated `birdShare` where it applies
+   - a `measure`, a `tiebreaker` where ties are likely, and a `friendlyVariant` where it helps
+   - `birdShare` only when it can be worked out from bird data; otherwise `null` (filled in later by the Phase 2 difficulty work)
+
+   The prompt template is `tools/goal-gen/PROMPT.md`. Batch 001 (40 goals) is in `data/goals/drafts/`, with a review checklist.
 2. **Review:** the owner sets each goal's `status` to `approved` or `rejected` and edits text, difficulty or icons as needed. Approved goals move to `data/goals/catalog/*.json` (one file per source or set).
 3. **Validate:** a CI step (a .NET console app, `tools/CatalogCheck`) runs the checks from §3 and flags possible duplicates (similar titles or measures).
 4. **Seed:** each deploy loads the approved catalog into DSQL idempotently (upsert by `id`).
@@ -311,5 +314,4 @@ Mobile-friendly. Printing works from any device because the PDF is made on the s
 ## 12. Open items
 
 1. **Credit for Odd Duck / Birds of a Letter:** the creator is unknown. Credit "fan-made" unless the source turns up.
-2. **First generated batch size** (suggest ~100 drafts, aiming for an approved catalog of ~60).
-3. **Default duet goal count and difficulty range:** tune after a few games.
+2. **Default duet goal count and difficulty range:** tune after a few games.

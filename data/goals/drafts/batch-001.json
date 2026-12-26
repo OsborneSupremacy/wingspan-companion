@@ -1,0 +1,1691 @@
+{
+  "goals": [
+    {
+      "id": "gen-full-house",
+      "title": "Full House",
+      "cardLabel": "'Full house'",
+      "icons": [],
+      "notes": "Count your birds whose nests are full: they hold as many eggs as their egg limit. Birds with an egg limit of 0 don't count.",
+      "friendlyVariant": "Birds one egg short of full also count.",
+      "tiebreaker": "Most eggs on those birds.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "full-nests",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "eggsAtLimit": true
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-empty-nest",
+      "title": "Empty Nest",
+      "cardLabel": "'Empty nest'",
+      "icons": [],
+      "notes": "Count your birds with an egg limit of 3 or more that have no eggs on them.",
+      "friendlyVariant": "Any bird with room for 3 or more eggs counts, eggs or not.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "birds-without-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "eggLimitMin": 3,
+          "eggs": 0
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-all-eggs-one-basket",
+      "title": "All Your Eggs in One Basket",
+      "cardLabel": "'All your eggs in one basket'",
+      "icons": [],
+      "notes": "Count the eggs on your single most-loaded bird.",
+      "friendlyVariant": null,
+      "tiebreaker": "Eggs on your second most-loaded bird.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-single-bird",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "most",
+        "subject": "egg",
+        "scope": "single-bird",
+        "filter": {}
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-eggs-many-baskets",
+      "title": "Eggs in Many Baskets",
+      "cardLabel": "'Eggs in many baskets'",
+      "icons": [],
+      "notes": "Count your birds holding exactly one egg.",
+      "friendlyVariant": "Birds holding exactly two eggs also count.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-exact",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "eggs": 1
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-feather-your-nest",
+      "title": "Feather Your Nest",
+      "cardLabel": "'Feather your nest'",
+      "icons": [],
+      "notes": "Count the eggs on your birds worth 5 or more points.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-on-attribute",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "egg",
+        "scope": "preserve",
+        "filter": {
+          "pointValueMin": 5
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-eggs-on-brown",
+      "title": "Eggs on brown-power birds",
+      "cardLabel": "On",
+      "icons": [
+        "egg",
+        "power-brown"
+      ],
+      "notes": "Count the eggs on your birds with brown (when-activated) powers.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-on-power",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "egg",
+        "scope": "preserve",
+        "filter": {
+          "powerColor": "brown"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-pecking-order",
+      "title": "Pecking Order",
+      "cardLabel": "'Pecking order'",
+      "icons": [],
+      "notes": "Find your longest run of birds side by side in one row where each bird is worth more points than the bird to its left. Score the number of birds in that run.",
+      "friendlyVariant": "Equal point values don't break the run.",
+      "tiebreaker": "Highest point total in that run.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "tableau",
+      "similarityGroup": "row-sequence",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "bird",
+        "scope": "row",
+        "filter": {
+          "rule": "longest strictly increasing point run, left to right"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-even-keel",
+      "title": "Even Keel",
+      "cardLabel": "'Even keel'",
+      "icons": [],
+      "notes": "Count the birds in your shortest habitat row.",
+      "friendlyVariant": null,
+      "tiebreaker": "Birds in your second-shortest row.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "tableau",
+      "similarityGroup": "row-balance",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "bird",
+        "scope": "row",
+        "filter": {
+          "rule": "min birds across the three rows"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-fair-weather-friends",
+      "title": "Fair-Weather Friends",
+      "cardLabel": "'Fair-weather friends'",
+      "icons": [],
+      "notes": "Count your birds whose cards show only one habitat.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "habitat",
+      "similarityGroup": "multi-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "habitatCount": 1
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-full-spectrum",
+      "title": "Full Spectrum",
+      "cardLabel": "'Full spectrum'",
+      "icons": [],
+      "notes": "Count complete sets of three birds: one brown-power, one pink-power and one white-power (or no-power) bird. Each bird counts in only one set.",
+      "friendlyVariant": "Teal and yellow powers can stand in for any color.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-sets",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "rule": "sets of {brown, pink, white|none}"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-safety-in-numbers",
+      "title": "Safety in Numbers",
+      "cardLabel": "'Safety in numbers'",
+      "icons": [],
+      "notes": "Count your birds whose power tucks cards, whether or not anything is tucked under them yet.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-effect-tuck",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "powerEffect": "tuck"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-squirrel-it-away",
+      "title": "Squirrel It Away",
+      "cardLabel": "'Squirrel it away'",
+      "icons": [],
+      "notes": "Count your birds whose power caches food, whether or not anything is cached on them yet.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-effect-cache",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "powerEffect": "cache"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-clutch-performance",
+      "title": "Clutch Performance",
+      "cardLabel": "'Clutch performance'",
+      "icons": [],
+      "notes": "Count your birds whose power lays eggs, on themselves or on other birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-effect-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "powerEffect": "lay-eggs"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-varied-diet",
+      "title": "Varied Diet",
+      "cardLabel": "'Varied diet'",
+      "icons": [],
+      "notes": "Count how many different food types appear in your birds' costs. Wild doesn't count; nectar does.",
+      "friendlyVariant": null,
+      "tiebreaker": "Most food symbols in your birds' costs.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-variety",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "food-type",
+        "scope": "costs",
+        "filter": {
+          "rule": "distinct types, wild excluded"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-eat-like-a-bird",
+      "title": "Eat Like a Bird",
+      "cardLabel": "'Eat like a bird'",
+      "icons": [],
+      "notes": "Count your birds that cost 1 food or less. A slash (either-or) cost counts as 1.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-cost-size",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "foodCostMax": 1
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-big-appetite",
+      "title": "Big Appetite",
+      "cardLabel": "'Big appetite'",
+      "icons": [],
+      "notes": "Count your birds that cost 3 or more food. A slash (either-or) cost counts as 1.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-cost-size",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "foodCostMin": 3
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-sweet-tooth",
+      "title": "Sweet Tooth",
+      "cardLabel": "'Sweet tooth'",
+      "icons": [],
+      "notes": "Count your birds with nectar in their food cost.",
+      "friendlyVariant": "Birds with fruit in their cost also count.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-symbol-in-cost",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "foodInCost": "nectar"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-mixed-neighborhood",
+      "title": "Mixed Neighborhood",
+      "cardLabel": "Sets of",
+      "icons": [
+        "nest-bowl",
+        "nest-cavity",
+        "nest-ground",
+        "nest-platform"
+      ],
+      "notes": "Count complete sets of four birds: one each with a bowl, cavity, ground and platform nest. A star nest fills any one spot. Each bird counts in only one set.",
+      "friendlyVariant": null,
+      "tiebreaker": "Most different nest types among your birds.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "nests",
+      "similarityGroup": "nest-sets",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "rule": "sets of {bowl, cavity, ground, platform}; star = any"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-make-yourself-at-home",
+      "title": "Make Yourself at Home",
+      "cardLabel": "'Make yourself at home'",
+      "icons": [],
+      "notes": "Count your birds with star (wild) nests.",
+      "friendlyVariant": "Birds with no nest also count.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "nests",
+      "similarityGroup": "nest-type-star",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "nestType": "star"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-total-tucked",
+      "title": "Total tucked cards",
+      "cardLabel": "Total",
+      "icons": [
+        "tucked-card"
+      ],
+      "notes": "Count every card tucked under your birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "cards",
+      "similarityGroup": "tucked",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "card",
+        "scope": "tucked",
+        "filter": {}
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-rainy-day",
+      "title": "Saving for a Rainy Day",
+      "cardLabel": "'Saving for a rainy day'",
+      "icons": [],
+      "notes": "Add the food tokens in your supply to the bird cards in your hand. Cached food doesn't count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "resources",
+      "similarityGroup": "supply-total",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "sum",
+        "subject": "resource",
+        "scope": "supply+hand",
+        "filter": {}
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-spread-your-wings",
+      "title": "Spread Your Wings",
+      "cardLabel": "'Spread your wings'",
+      "icons": [],
+      "notes": "Count how many different actions you took this round: play a bird, gain food, lay eggs, draw cards (at most 4).",
+      "friendlyVariant": null,
+      "tiebreaker": "More cubes on \"play a bird\".",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "actions",
+      "similarityGroup": "action-variety",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "action-cube",
+        "scope": "round",
+        "filter": {
+          "rule": "distinct action rows used"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-cubes-lay-eggs",
+      "title": "Cubes on \"lay eggs\"",
+      "cardLabel": "Cubes on \"lay eggs\"",
+      "icons": [
+        "action-cube",
+        "egg"
+      ],
+      "notes": "Count the action cubes you placed on \"lay eggs\" this round.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "actions",
+      "similarityGroup": "action-cubes",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "action-cube",
+        "scope": "round",
+        "filter": {
+          "action": "lay-eggs"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-top-bird",
+      "title": "Top Bird",
+      "cardLabel": "'Top bird'",
+      "icons": [],
+      "notes": "Score the point value of your single most valuable bird.",
+      "friendlyVariant": null,
+      "tiebreaker": "Your second most valuable bird.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-max",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "most",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "attribute": "points"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-spread-eagle",
+      "title": "Spread Eagle",
+      "cardLabel": "'Spread eagle'",
+      "icons": [],
+      "notes": "Your single widest wingspan wins. '*' wingspans don't count.",
+      "friendlyVariant": null,
+      "tiebreaker": "Your second-widest wingspan.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "wingspan-max",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "most",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "attribute": "wingspan"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-taking-flight",
+      "title": "Taking Flight",
+      "cardLabel": "'Taking flight'",
+      "icons": [],
+      "notes": "Count your birds pictured in flight. Judged from the card art; when players disagree, it doesn't count.",
+      "friendlyVariant": "Birds with their wings spread also count.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-art",
+      "similarityGroup": "art-pose",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "art": "flying"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-twos-company",
+      "title": "Two's Company",
+      "cardLabel": "'Two's company'",
+      "icons": [],
+      "notes": "Count your cards whose art shows two or more birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-art",
+      "similarityGroup": "art-count",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "art": "multiple-birds"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-mouth-full",
+      "title": "Don't Talk with Your Mouth Full",
+      "cardLabel": "'Don't talk with your mouth full'",
+      "icons": [],
+      "notes": "Count your birds pictured holding food or prey. Judged from the card art; when players disagree, it doesn't count.",
+      "friendlyVariant": "Birds pictured at a flower, feeder or on the hunt also count.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-art",
+      "similarityGroup": "art-food",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "art": "holding-food"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-keep-it-short",
+      "title": "Keep It Short",
+      "cardLabel": "'Keep it short'",
+      "icons": [],
+      "notes": "Count your birds whose common name is a single word (Osprey, Killdeer, Bobolink).",
+      "friendlyVariant": "Two-word names count if one word is Common, Great or Lesser.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-length",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "nameWords": 1
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-long-winded",
+      "title": "Long-Winded",
+      "cardLabel": "'Long-winded'",
+      "icons": [],
+      "notes": "Count your birds whose common name has three or more words. A hyphenated word counts as one word.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-length",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "nameWordsMin": 3
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-alphabet-soup",
+      "title": "Alphabet Soup",
+      "cardLabel": "'Alphabet soup'",
+      "icons": [],
+      "notes": "Count how many different letters start your birds' common names. Ignore Common, Great and Lesser.",
+      "friendlyVariant": "Any word in a name can supply its letter.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-letter",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "rule": "distinct first letters"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-menu-in-the-name",
+      "title": "Menu in the Name",
+      "cardLabel": "'Menu in the name'",
+      "icons": [],
+      "notes": "Count your birds whose common name includes another (non-bird) animal: Flycatcher, Kingfisher, Oystercatcher, Bee-eater, Snail Kite.",
+      "friendlyVariant": "Any food word also counts (Seedeater, Fruitcrow).",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-animal",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "nameRule": "contains non-bird animal"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-body-language",
+      "title": "Body Language",
+      "cardLabel": "'Body language'",
+      "icons": [],
+      "notes": "Count your birds whose common name includes a body part: bill, beak, tail, wing, throat, crown, head, breast, back, belly, eye and so on.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-bodypart",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "nameRule": "contains body part"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-size-matters",
+      "title": "Size Matters",
+      "cardLabel": "'Size matters'",
+      "icons": [],
+      "notes": "Count your birds whose common name includes a size word: Great, Greater, Lesser, Least, Little, Giant, Dwarf or Pygmy.",
+      "friendlyVariant": "Long, Short and Tiny count too.",
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-size",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "bird",
+        "scope": "preserve",
+        "filter": {
+          "nameRule": "contains size word"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-garden-variety",
+      "title": "Garden Variety",
+      "cardLabel": "'Garden variety'",
+      "icons": [],
+      "notes": "Count the lanes on your hummingbird track where your marker has left the start.",
+      "friendlyVariant": null,
+      "tiebreaker": "Your highest single marker.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane-count",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "lane",
+        "scope": "hummingbird-track",
+        "filter": {
+          "started": true
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-high-flyer",
+      "title": "High Flyer",
+      "cardLabel": "'High flyer'",
+      "icons": [],
+      "notes": "Count how far your furthest-advanced marker has climbed on your hummingbird track.",
+      "friendlyVariant": null,
+      "tiebreaker": "Your second-highest marker.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "most",
+        "subject": "lane-position",
+        "scope": "hummingbird-track",
+        "filter": {}
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-duet-rubbing-shoulders",
+      "title": "Rubbing Shoulders",
+      "cardLabel": "'Rubbing shoulders'",
+      "icons": [],
+      "notes": "Count your duet tokens that touch at least one of your opponent's tokens.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-position",
+      "similarityGroup": "duet-contact",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "duet-token",
+        "scope": "duet-map",
+        "filter": {
+          "adjacentToOpponent": true
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-duet-island-hopping",
+      "title": "Island Hopping",
+      "cardLabel": "'Island hopping'",
+      "icons": [],
+      "notes": "Count your separate groups of duet tokens. Tokens that touch belong to the same group.",
+      "friendlyVariant": null,
+      "tiebreaker": "Fewer tokens in your largest group.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-total",
+      "similarityGroup": "duet-groups",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "duet-token",
+        "scope": "duet-map",
+        "filter": {
+          "rule": "number of connected groups"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-duet-feature-creature",
+      "title": "Feature Creature",
+      "cardLabel": "'Feature creature'",
+      "icons": [],
+      "notes": "Count your duet tokens on spaces showing a bird feature: beak direction, wingspan or egg.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-symbols",
+      "similarityGroup": "duet-on-feature",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "count",
+        "subject": "duet-token",
+        "scope": "duet-map",
+        "filter": {
+          "spaceType": "bird-feature"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    },
+    {
+      "id": "gen-duet-habitat-hopper",
+      "title": "Habitat Hopper",
+      "cardLabel": "'Habitat hopper'",
+      "icons": [],
+      "notes": "Count your duet tokens in whichever habitat (forest, grassland or wetland) holds the fewest of them.",
+      "friendlyVariant": null,
+      "tiebreaker": "Tokens in your second-weakest habitat.",
+      "source": {
+        "type": "generated",
+        "set": null,
+        "credit": "Generated with Claude (batch-001)"
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-habitat",
+      "similarityGroup": "duet-habitat-balance",
+      "difficulty": null,
+      "birdShare": null,
+      "measure": {
+        "kind": "custom",
+        "subject": "duet-token",
+        "scope": "duet-map",
+        "filter": {
+          "rule": "min across habitats"
+        }
+      },
+      "status": "draft",
+      "needsReview": false,
+      "reviewNotes": null,
+      "tags": [
+        "batch-001"
+      ]
+    }
+  ]
+}
