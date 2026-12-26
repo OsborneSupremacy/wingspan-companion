@@ -18,15 +18,10 @@ Release 1 generates a balanced set of four end-of-round goals and prints them as
 | `tools/goal-gen/` | `PROMPT.md` (template for new goal batches) and batch scripts |
 | `api/` | .NET solution: `src/WingspanCompanion.Domain` (catalog, validation, generation, share links), `.Data` (DSQL access), `.Pdf` (the printable page), `.Api` (the Lambda), tests, `tools/CatalogCheck` and `tools/CatalogSeed` |
 | `db/` | Liquibase changelog for DSQL, one statement per file. Never edit a file that has been applied; add a new one |
+| `web/` | React + Vite SPA, in TypeScript. No router or state library. `src/game.ts` and `src/cardFace.ts` mirror `GoalSetLink.cs` and `CardFace.cs`, so change them together |
 | `iac/` | Terraform. A new API route has to be added to `api_routes` in `locals.tf` as well as to `Function.cs` |
 | `.github/workflows/` | `ci.yml` checks pull requests and `main`; `deploy.yml` is started by hand |
 | `scripts/build-lambda.sh` | Builds the Lambda zip that Terraform deploys |
-
-Planned, not yet created (see SPEC §7):
-
-| Path | Purpose |
-|---|---|
-| `web/` | React + Vite SPA |
 
 ## Stack and architecture
 
@@ -44,7 +39,7 @@ The owner favors serverless, scale-to-zero services and avoids always-on ones.
   - Route 53 hosted zone for `ahzborn.com` already exists.
   - The ACM certificate must be in `us-east-1`.
   - Never commit `*.tfvars` or state; the `.gitignore` already covers them.
-- **CI/CD:** GitHub Actions with AWS OIDC, no long-lived keys. `deploy.yml` runs: test, catalog check, build the Lambda, `terraform apply` (which deploys it), Liquibase, `CatalogSeed`, invalidate CloudFront, check the live API. Add the SPA build and upload when `web/` exists.
+- **CI/CD:** GitHub Actions with AWS OIDC, no long-lived keys. `deploy.yml` runs: test, catalog check, build the Lambda, `terraform apply` (which deploys it), Liquibase, `CatalogSeed`, upload the SPA, invalidate CloudFront, check the live site. The SPA is tested and built before the first AWS step.
 
 ### Reference projects (the owner's own)
 
@@ -59,6 +54,12 @@ Run these from `api/`:
 
 - Run the tests: `dotnet test WingspanCompanion.slnx` (needs Docker, for Postgres)
 - Check the catalog and drafts: `dotnet run --project tools/CatalogCheck`
+
+Run these from `web/` (after `npm ci`):
+
+- Run the tests: `npm test`
+- Start the site at localhost:5173, using the live API: `npm run dev`
+- Build it and serve it with CloudFront's content security policy: `npm run build`, then `npm run preview`
 
 Run these from the repo root:
 
@@ -101,6 +102,7 @@ Run these from the repo root:
 - **Tests:**
   - generation rules (hard and soft)
   - catalog validation
-  - URL encoding
+  - URL encoding (the same cases in C# and TypeScript)
+  - the main flow in the browser app: choose, generate, swap, lock and share
   - PDF measurements (card size in points)
   - a golden test where a fixed seed and catalog give a fixed result
