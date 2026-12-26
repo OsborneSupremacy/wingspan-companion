@@ -187,7 +187,7 @@ Release 1 is read-only, so the review process happens in the repo:
    The prompt template is `tools/goal-gen/PROMPT.md`. Batch 001 (40 goals) is in `data/goals/drafts/`, with a review checklist.
 2. **Review:** the owner sets each goal's `status` to `approved` or `rejected` and edits text, difficulty or icons as needed. Approved goals move to `data/goals/catalog/*.json` (one file per source or set).
 3. **Validate:** a CI step (a .NET console app, `api/tools/CatalogCheck`) runs the checks from §3 and flags possible duplicates (similar titles or measures).
-4. **Seed:** each deploy loads the approved catalog into DSQL idempotently (upsert by `id`).
+4. **Seed:** each deploy runs `api/tools/CatalogSeed`, which makes DSQL match the approved catalog: it upserts goals by `id` and removes any that are no longer there. It's safe to run again.
 
 ---
 
@@ -217,18 +217,25 @@ Read-only, so `GET` endpoints can be cached by CloudFront.
 |---|---|
 | `GET /api/goals?mode=&sets=&modules=&side=&source=&category=` | Catalog listing, filtered |
 | `GET /api/goals/{id}` | One goal's details |
-| `GET /api/goal-sets/generate?mode=&sets=&modules=&side=&sources=&allowNoGoal=&locked=&exclude=&seed=` | Returns 4 goals and the seed used |
+| `GET /api/goal-sets/generate?mode=&sets=&modules=&side=&sources=&allowNoGoal=&locked=&exclude=&duetGoals=&arrangeByDifficulty=&seed=` | Returns 4 goals and the seed used |
 | `GET /api/goal-sets/pdf?r1=&r2=&r3=&r4=&mode=&side=` | Returns `application/pdf` (§8) |
 | `GET /api/meta` | Sets, categories, catalog version |
 
-- One Lambda with lightweight routing, or one per area. The domain logic (generation, validation, PDF layout) lives in a shared class library with unit tests.
+- Lists are comma-separated. `locked` is written as `round:id`, for example `locked=1:core-eggs-bowl,3:fan-odd-duck`. Leaving a filter out of `GET /api/goals` means no filtering on it.
+- Unknown parameter values return 400 with `{"error": "…"}`, and unknown goals return 404.
+- Responses are cached by browsers for 5 minutes and by CloudFront for a day (deploys invalidate CloudFront). Errors, and generated sets requested without a seed, are never cached.
+- One Lambda handles every route, using HTTP API payload format 2.0. The domain logic (generation, validation, PDF layout) lives in a shared class library with unit tests.
 - Uses the current .NET LTS that Lambda supports.
 - PDFs are returned as binary through API Gateway, and CloudFront caches them by query string.
 
 ### 7.3 Persistence (Aurora DSQL)
 - Release 1 tables: `goal`, `goal_icon`, `goal_required_set`, `goal_required_module`, `goal_mode`, `goal_scoring_side`, plus `catalog_version`. Table names are general enough that bonus cards (§11) can use the same patterns.
 - The Lambda connects using the [Aurora DSQL connector for Npgsql](https://github.com/awslabs/aurora-dsql-connectors/tree/main/dotnet/npgsql) (NuGet package `Amazon.AuroraDsql.Npgsql`), which handles IAM authentication automatically.
-- Check DSQL's Postgres compatibility (data types, no foreign keys, how DDL works) when writing the schema.
+- The schema is a Liquibase changelog in `db/`, with one statement per file because DSQL allows one DDL statement per transaction. The child tables use foreign keys with cascading deletes, which DSQL now supports.
+- The Lambda connects as `wingspan_api`, which can only read. Migrations and seeding run as `admin` from CI.
+- Fields used only for authoring (`measure`, `tags`, `status`, `reviewNotes`) aren't stored.
+- `catalog_version` holds one row: a hash of the catalog, written last when seeding. The Lambda keeps the catalog in memory and checks the version on each request, so it never serves an old catalog.
+- Seeding uses one transaction per goal, because DSQL limits a transaction to 3,000 changed rows.
 - *Considered and rejected:* bundling the catalog JSON into the Lambda. It's simpler for Release 1, but the history and ratings planned for Phase 2 need the database anyway, so DSQL is used from the start.
 
 ### 7.4 Infrastructure and delivery
