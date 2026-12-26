@@ -1,7 +1,11 @@
 # The built SPA. Private: only CloudFront reads it. It uses S3's default encryption, because everything
 # in it is public.
+#
+# The name is in this account's own regional namespace, so no other account can ever take it. S3
+# requires the account ID, region and "-an" at the end.
 resource "aws_s3_bucket" "site" {
-  bucket = "bro-wingspan-companion-site"
+  bucket           = "bro-${local.name}-site-${data.aws_caller_identity.current.account_id}-${data.aws_region.current.region}-an"
+  bucket_namespace = "account-regional"
 }
 
 resource "aws_s3_bucket_public_access_block" "site" {

@@ -3,8 +3,9 @@ terraform {
 
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
+      source = "hashicorp/aws"
+      # 6.37 added bucket_namespace, which s3.tf uses.
+      version = "~> 6.37"
     }
   }
 

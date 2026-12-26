@@ -1,3 +1,5 @@
+data "aws_caller_identity" "current" {}
+
 data "aws_region" "current" {}
 
 # The landing zone (ahzborn-aws) owns the ahzborn.com hosted zone. This configuration only reads its

@@ -206,7 +206,7 @@ Release 1 is read-only, so the review process happens in the repo:
 ```
 
 ### 7.1 Frontend
-- React + Vite SPA, built to static assets in a private S3 bucket. CloudFront reaches the bucket through Origin Access Control.
+- React + Vite SPA, built to static assets in a private S3 bucket. CloudFront reaches the bucket through Origin Access Control. The bucket name is in the account-regional namespace.
 - CloudFront routes SPA paths back to `index.html`.
 - Visitor choices (sets, side, source mix) and recent history are kept in `localStorage`.
 
