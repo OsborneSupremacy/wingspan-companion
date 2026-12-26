@@ -16,13 +16,14 @@ Release 1 generates a balanced set of four end-of-round goals and prints them as
 | `tools/catalog/build_catalog.py` | Builds the official and fan catalog JSON |
 | `tools/icons/` | `build_icons.py` draws the icons; `icon_preview.py` renders a review sheet |
 | `tools/goal-gen/` | `PROMPT.md` (template for new goal batches) and batch scripts |
+| `api/` | .NET solution: `src/WingspanCompanion.Domain` (catalog, validation, generation, share links), its tests, and `tools/CatalogCheck` |
 
 Planned, not yet created (see SPEC §7):
 
 | Path | Purpose |
 |---|---|
 | `web/` | React + Vite SPA |
-| `api/` | .NET solution: Lambda function(s), a shared domain library (generation, validation, PDF), tests, and `tools/CatalogCheck` |
+| `api/` (additions) | Lambda function(s) and PDF layout |
 | `infra/` | Terraform |
 | `.github/workflows/` | CI/CD |
 
@@ -34,7 +35,7 @@ The owner favors serverless, scale-to-zero services and avoids always-on ones.
 - **API:** API Gateway HTTP API at `/api/*` (routed by CloudFront), backed by AWS Lambda in C# on the current .NET LTS that Lambda supports.
   - The API is read-only in Release 1.
   - `GET` endpoints, PDFs included, should be cacheable by CloudFront.
-- **Data:** Aurora DSQL, using IAM auth tokens via Npgsql.
+- **Data:** Aurora DSQL, accessed through the [Aurora DSQL connector for Npgsql](https://github.com/awslabs/aurora-dsql-connectors/tree/main/dotnet/npgsql) (`Amazon.AuroraDsql.Npgsql`). It handles IAM authentication automatically, so don't write token code.
   - Catalog JSON in the repo is the source of truth; each deploy seeds DSQL with an idempotent upsert by `id`.
   - Check DSQL's Postgres limits (types, no foreign keys, DDL behavior) before writing the schema.
 - **PDF:** QuestPDF in the Lambda. Cards are 1 in × 1 in on US Letter, with corner cut marks and 1.5 mm bleed, cards on the left and notes on the right. Check QuestPDF's license terms.
@@ -50,6 +51,13 @@ The owner favors serverless, scale-to-zero services and avoids always-on ones.
 - **ses-ui:** the reference for Terraform structure, as used by the owner's flags app.
 
 If they aren't available locally, ask for paths rather than guessing their conventions.
+
+## Commands
+
+Run these from `api/`:
+
+- Run the tests: `dotnet test WingspanCompanion.slnx`
+- Check the catalog and drafts: `dotnet run --project tools/CatalogCheck`
 
 ## Goal catalog rules
 

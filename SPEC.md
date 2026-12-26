@@ -103,7 +103,7 @@ Goals have a lot of freedom: they can include subtraction, tiebreakers and frien
 - `id` is unique. `cardLabel` stays within its length limit.
 - `notes` is not empty for `fan` and `generated` goals.
 - `modes` is not empty. Goals that include `standard` need at least one value in `scoringSides`. Duet-only goals have no `scoringSides`.
-- If a goal subtracts points or compares players, it must not include `blue`.
+- If a goal subtracts points or compares players, it must not include `blue`. No field records this, so the checker looks for telltale wording in `notes` (such as "subtract", "−2" or "than any other player"). Reviewers should still check for it.
 - Values in `requiresModules` must belong to a set in `requiresSets`.
 - Every icon key exists in the icon set.
 - Every value in `requiresSets` is a known set.
@@ -144,7 +144,7 @@ Goals have a lot of freedom: they can include subtraction, tiebreakers and frien
 - `allowNoGoal`: whether Oceania's "No goal" tile can be drawn (off by default)
 - `sourceMix`: include official / fan / generated goals (each can be switched on or off; all on by default)
 - `locked`: goal IDs to keep, by round
-- `exclude[]`: goal IDs to leave out (for example recently played goals, sent from the browser's history)
+- `exclude[]`: goal IDs to leave out, newest first (for example recently played goals, sent from the browser's history)
 - `seed`: optional. The same inputs and seed always give the same result, so a set can be shared.
 
 ### 5.2 Rules
@@ -153,21 +153,21 @@ Goals have a lot of freedom: they can include subtraction, tiebreakers and frien
 1. Only `approved` goals without `needsReview`, whose `modes` include `mode`, and whose `requiresSets` ⊆ `sets` and `requiresModules` ⊆ `modules`. In standard mode, `scoringSides` must include `side`. In duet mode, standard goals must include `green`.
 2. No two goals from the same `category`.
 3. No two goals from the same `similarityGroup`.
-4. Locked goals stay in their rounds.
+4. Locked goals stay in their rounds, even if they're excluded or their source is turned off. A locked goal must still pass rule 1, and locked goals must not clash with each other.
 5. Excluded goals are left out. If there aren't enough goals left, exclusions are relaxed, oldest first.
 
 **Soft rules (scored):**
-6. Total difficulty within a target range (default 9–14), with at most one goal at difficulty 5.
+6. Total difficulty within a target range (default 9–14), with at most one goal at difficulty 5. Goals with no difficulty yet count as 3.
 7. When more than one source is turned on, prefer a mix of sources.
 7a. In duet mode, aim for a set number of duet-token goals (setting `duetGoals`, default 2 of 4). The rest are standard goals.
 8. Optional: arrange the rounds by difficulty (later rounds get harder). Off by default.
 
-**Algorithm:** filter the candidates, draw a random set with the seed, discard any set that breaks a hard rule, score the soft rules, and keep the best of N tries (for example N = 200). Rerolling one round runs the same process with the other three rounds locked.
+**Algorithm:** filter the candidates, draw a random set with the seed (skipping any goal that would break a hard rule), score the soft rules, and keep the best of 200 tries. In duet mode, each try draws the target number of duet goals when it can. Rerolling one round runs the same process with the other three rounds locked and the replaced goal first in `exclude[]`. The random number generator is our own (SplitMix64), so a .NET upgrade can't change what a seed produces. Changing the catalog can.
 
 ### 5.3 Shareable links
 Each goal set can be written as a URL, for example
 `/game?r1=core-eggs-bowl&r2=fan-odd-duck&r3=…&r4=…&side=green&sets=core,european`.
-That makes sets reprintable and shareable without saving anything on the server.
+`mode=duet` and `modules=` are added when they apply; `mode` is left out for standard games, and `side` for duet games. That makes sets reprintable and shareable without saving anything on the server.
 
 ### 5.4 Recent-goal history (Release 1)
 Kept in the browser's `localStorage`: the last N generated or printed sets. These goals are sent as `exclude[]` when the "avoid recent goals" option is on, and visitors can clear the history. History moves to the server in Phase 2.
@@ -186,7 +186,7 @@ Release 1 is read-only, so the review process happens in the repo:
 
    The prompt template is `tools/goal-gen/PROMPT.md`. Batch 001 (40 goals) is in `data/goals/drafts/`, with a review checklist.
 2. **Review:** the owner sets each goal's `status` to `approved` or `rejected` and edits text, difficulty or icons as needed. Approved goals move to `data/goals/catalog/*.json` (one file per source or set).
-3. **Validate:** a CI step (a .NET console app, `tools/CatalogCheck`) runs the checks from §3 and flags possible duplicates (similar titles or measures).
+3. **Validate:** a CI step (a .NET console app, `api/tools/CatalogCheck`) runs the checks from §3 and flags possible duplicates (similar titles or measures).
 4. **Seed:** each deploy loads the approved catalog into DSQL idempotently (upsert by `id`).
 
 ---
@@ -227,7 +227,7 @@ Read-only, so `GET` endpoints can be cached by CloudFront.
 
 ### 7.3 Persistence (Aurora DSQL)
 - Release 1 tables: `goal`, `goal_icon`, `goal_required_set`, `goal_required_module`, `goal_mode`, `goal_scoring_side`, plus `catalog_version`. Table names are general enough that bonus cards (§11) can use the same patterns.
-- The Lambda signs in with IAM auth tokens via Npgsql.
+- The Lambda connects using the [Aurora DSQL connector for Npgsql](https://github.com/awslabs/aurora-dsql-connectors/tree/main/dotnet/npgsql) (NuGet package `Amazon.AuroraDsql.Npgsql`), which handles IAM authentication automatically.
 - Check DSQL's Postgres compatibility (data types, no foreign keys, how DDL works) when writing the schema.
 - *Considered and rejected:* bundling the catalog JSON into the Lambda. It's simpler for Release 1, but the history and ratings planned for Phase 2 need the database anyway, so DSQL is used from the start.
 
