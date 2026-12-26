@@ -19,3 +19,25 @@ The first feature generates a balanced set of four end-of-round goals for a new 
 | `tools/icons/` | Scripts that draw the icons and render the preview sheet |
 | `data/goals/drafts/` | Generated goals awaiting review |
 | `tools/goal-gen/` | Prompt template and scripts for generating goal batches |
+| `api/` | The .NET API, its tests, and the catalog check and seed tools |
+| `db/` | Database schema (Liquibase) |
+| `iac/` | Terraform for the AWS resources |
+
+## Deploying
+
+Before the first deploy:
+
+1. Apply the `ahzborn-aws` landing zone. It owns the `ahzborn.com` DNS zone and the role GitHub Actions deploys with.
+2. Add that role's ARN to this repository as a secret. It's the `github_actions_role` output in `ahzborn-aws`.
+
+   ```bash
+   gh secret set AWS_ROLE_ARN --repo OsborneSupremacy/wingspan-companion
+   ```
+
+Then, for every deploy, run the Deploy workflow from `main`:
+
+```bash
+gh workflow run deploy.yml --repo OsborneSupremacy/wingspan-companion
+```
+
+It tests everything, applies the Terraform, updates the database, loads the goal catalog, and checks the live API. The first run takes longest, because it creates the certificate and the CloudFront distribution.

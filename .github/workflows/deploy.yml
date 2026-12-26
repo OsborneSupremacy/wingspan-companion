@@ -1,0 +1,110 @@
+name: Deploy
+
+# Started by hand, from main.
+on:
+  workflow_dispatch:
+
+# Never two at once, and never stopped halfway.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+
+jobs:
+  deploy:
+    name: Deploy to wingspan.ahzborn.com
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # CloudFront changes can take 15 minutes.
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Test
+        working-directory: api
+        run: dotnet test WingspanCompanion.slnx
+
+      - name: Check the catalog
+        working-directory: api
+        run: dotnet run --project tools/CatalogCheck
+
+      - name: Build the Lambda
+        run: ./scripts/build-lambda.sh
+
+      # The landing zone's github-actions role, which trusts this account's repositories.
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # The wrapper adds its own text to the outputs read below.
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_wrapper: false
+
+      - name: Plan
+        run: |
+          terraform -chdir=iac init -input=false
+          terraform -chdir=iac plan -input=false -out=tfplan
+
+      # Before the schema, because a changeset grants database access to the role this creates. When a
+      # release adds a column, the new code can run for a moment before the column exists.
+      - name: Apply
+        run: terraform -chdir=iac apply -input=false tfplan
+
+      - name: Read the outputs
+        run: |
+          {
+            echo "DSQL_ENDPOINT=$(terraform -chdir=iac output -raw dsql_endpoint)"
+            echo "API_ROLE_ARN=$(terraform -chdir=iac output -raw api_role_arn)"
+            echo "DISTRIBUTION_ID=$(terraform -chdir=iac output -raw distribution_id)"
+            echo "SITE_URL=$(terraform -chdir=iac output -raw site_url)"
+          } >> "$GITHUB_ENV"
+
+      - uses: liquibase/setup-liquibase@v3
+        with:
+          version: "4.32.0"
+          edition: "oss"
+
+      # DSQL's password is a short-lived signed token. It works as an admin login until it expires, so
+      # it's masked and stays inside this step. The JDBC driver needs to be told where the runner's CA
+      # certificates are.
+      - name: Update the database schema
+        run: |
+          token=$(aws dsql generate-db-connect-admin-auth-token --hostname "$DSQL_ENDPOINT" --region "$AWS_REGION" --expires-in 900)
+          echo "::add-mask::$token"
+
+          export LIQUIBASE_COMMAND_URL="jdbc:postgresql://${DSQL_ENDPOINT}:5432/postgres?sslmode=verify-full&sslrootcert=/etc/ssl/certs/ca-certificates.crt"
+          export LIQUIBASE_COMMAND_USERNAME=admin
+          export LIQUIBASE_COMMAND_PASSWORD="$token"
+
+          liquibase update --changelog-file=db/changelog.yaml "-Dapi_role_arn=$API_ROLE_ARN"
+
+      - name: Load the catalog
+        run: dotnet run --project api/tools/CatalogSeed -- data/goals/catalog
+
+      - name: Clear the CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
+
+      # Goes through CloudFront, API Gateway, the Lambda and DSQL. The retries cover a new domain name
+      # that hasn't spread yet.
+      - name: Check the live API
+        run: |
+          check() {
+            curl --fail --silent --show-error --max-time 30 --retry 10 --retry-delay 15 --retry-all-errors "$@"
+          }
+
+          check "$SITE_URL/api/meta"
+          check --output goals.pdf "$SITE_URL/api/goal-sets/pdf?r1=core-birds-forest&r2=core-eggs-bowl&r3=core-total-birds&r4=core-egg-sets&side=green&sets=core"
+          head -c 5 goals.pdf | grep -q '%PDF-'
