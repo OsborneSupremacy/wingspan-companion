@@ -1,0 +1,92 @@
+# Wingspan Companion: notes for Claude
+
+An unofficial, ad-free companion web app for the board game *Wingspan*, hosted at **wingspan.ahzborn.com**.
+Release 1 generates a balanced set of four end-of-round goals and prints them as 1-inch cards with a notes column.
+
+**Read `SPEC.md` before doing anything.** It is the source of truth for scope, data model, generation rules, API, PDF layout and infrastructure. If code and spec disagree, raise it; don't quietly diverge. Update the spec in the same change when a decision changes.
+
+## Repo layout
+
+| Path | Purpose |
+|---|---|
+| `SPEC.md` | Specification |
+| `data/goals/catalog/*.json` | Approved goals: `official.json`, `fan-ch.json`, `fan-house.json` (later `generated.json`) |
+| `data/goals/drafts/` | Generated goal batches awaiting review, each with a `-review.md` checklist |
+| `assets/icons/*.svg` | Original icon set (44 icons), used by the frontend and the PDF |
+| `tools/catalog/build_catalog.py` | Builds the official and fan catalog JSON |
+| `tools/icons/` | `build_icons.py` draws the icons; `icon_preview.py` renders a review sheet |
+| `tools/goal-gen/` | `PROMPT.md` (template for new goal batches) and batch scripts |
+
+Planned, not yet created (see SPEC §7):
+
+| Path | Purpose |
+|---|---|
+| `web/` | React + Vite SPA |
+| `api/` | .NET solution: Lambda function(s), a shared domain library (generation, validation, PDF), tests, and `tools/CatalogCheck` |
+| `infra/` | Terraform |
+| `.github/workflows/` | CI/CD |
+
+## Stack and architecture
+
+The owner favors serverless, scale-to-zero services and avoids always-on ones.
+
+- **Frontend:** React + Vite static SPA in a private S3 bucket, served by CloudFront through OAC. SPA routes fall back to `index.html`.
+- **API:** API Gateway HTTP API at `/api/*` (routed by CloudFront), backed by AWS Lambda in C# on the current .NET LTS that Lambda supports.
+  - The API is read-only in Release 1.
+  - `GET` endpoints, PDFs included, should be cacheable by CloudFront.
+- **Data:** Aurora DSQL, using IAM auth tokens via Npgsql.
+  - Catalog JSON in the repo is the source of truth; each deploy seeds DSQL with an idempotent upsert by `id`.
+  - Check DSQL's Postgres limits (types, no foreign keys, DDL behavior) before writing the schema.
+- **PDF:** QuestPDF in the Lambda. Cards are 1 in × 1 in on US Letter, with corner cut marks and 1.5 mm bleed, cards on the left and notes on the right. Check QuestPDF's license terms.
+- **Infra:** everything in Terraform.
+  - Route 53 hosted zone for `ahzborn.com` already exists.
+  - The ACM certificate must be in `us-east-1`.
+  - Never commit `*.tfvars` or state; the `.gitignore` already covers them.
+- **CI/CD:** GitHub Actions with AWS OIDC, no long-lived keys. Steps: build, test, catalog check, `terraform apply`, upload the SPA and invalidate CloudFront, deploy the Lambda, seed DSQL.
+
+### Reference projects (the owner's own)
+
+- **names-out-of-a-hat-api:** the reference for C# Lambda, API Gateway and serverless patterns.
+- **ses-ui:** the reference for Terraform structure, as used by the owner's flags app.
+
+If they aren't available locally, ask for paths rather than guessing their conventions.
+
+## Goal catalog rules
+
+- The goal format is SPEC §3. Validation rules are in §3 and must be enforced by `CatalogCheck` in CI:
+  - IDs are unique
+  - `cardLabel` is ≤ 44 characters
+  - `notes` is required for fan and generated goals
+  - `modes` and `scoringSides` are consistent, and duet-only goals have no sides
+  - goals that subtract points or compare players are never `blue`
+  - every icon key exists
+  - every `requiresModules` value belongs to a set in `requiresSets`
+- **Generation (SPEC §5)** only uses goals that are `approved`, not `needsReview`, match the mode, and fit the sets, modules and side. Within a set of 4 goals there are no repeated categories or similarity groups.
+  - **Standard mode:** goals must work on the chosen side.
+  - **Duet mode:** uses only the duet board (no green/blue). It mixes duet-only goals with standard goals that work on the green side, aiming for `duetGoals` (default 2) duet goals.
+- **Generated goals** start as drafts in `data/goals/drafts/`. Only the owner approves them. Approved goals move to `data/goals/catalog/generated.json`.
+- **Content:**
+  - Notes are written in our own words.
+  - Fan goals keep their credit.
+  - **Never copy official Stonemaier artwork, icons or tile scans.** Icons come only from `assets/icons/`.
+  - The site carries the "unofficial, not affiliated" disclaimer.
+
+## Icons
+
+- **`tools/icons/build_icons.py` is the source of truth.** Change icons there and regenerate; don't hand-edit the SVGs.
+- **Style:** follow the rules in SPEC §8.2 (48×48 grid, flat fills, ink `#2d2a26`, 2.5-unit outlines, the fixed palette).
+- **Previews:** after changes, run `python3 tools/icons/icon_preview.py assets/icons assets/icons-preview.png` and look at the result.
+
+## Working style
+
+- The owner likes lightweight, iterative delivery: small, working increments over big up-front plans.
+- **Keep Release 1 scope tight:**
+  - no accounts and no server-side writes
+  - recent-goal history lives in the browser's `localStorage`
+  - goal sets are shareable through URL parameters
+- **Tests:**
+  - generation rules (hard and soft)
+  - catalog validation
+  - URL encoding
+  - PDF measurements (card size in points)
+  - a golden test where a fixed seed and catalog give a fixed result
