@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Amazon.AuroraDsql.Npgsql" Version="1.1.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WingspanCompanion.Domain\WingspanCompanion.Domain.csproj" />
+  </ItemGroup>
+</Project>

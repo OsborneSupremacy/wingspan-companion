@@ -1,0 +1,126 @@
+# Liquibase changelog for Aurora DSQL. Each file holds exactly one statement, because DSQL allows one
+# DDL statement per transaction and doesn't let DDL and DML share one. Secondary indexes would need
+# CREATE INDEX ASYNC.
+#
+# Files are named <object>--<nnnn>.sql. Add a new file for each change; never edit one already applied.
+
+databaseChangeLog:
+  - changeSet:
+      id: goal--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/goal--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE goal
+
+  - changeSet:
+      id: goal_icon--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/goal_icon--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE goal_icon
+
+  - changeSet:
+      id: goal_required_set--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/goal_required_set--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE goal_required_set
+
+  - changeSet:
+      id: goal_required_module--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/goal_required_module--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE goal_required_module
+
+  - changeSet:
+      id: goal_mode--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/goal_mode--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE goal_mode
+
+  - changeSet:
+      id: goal_scoring_side--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/goal_scoring_side--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE goal_scoring_side
+
+  - changeSet:
+      id: catalog_version--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: tables/catalog_version--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP TABLE catalog_version
+
+  - changeSet:
+      id: wingspan_api--0001
+      author: ben
+      changes:
+        - sqlFile:
+            path: roles/wingspan_api--0001.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: DROP ROLE wingspan_api
+
+  - changeSet:
+      id: wingspan_api--0002
+      author: ben
+      changes:
+        - sqlFile:
+            path: roles/wingspan_api--0002.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: REVOKE SELECT ON goal, goal_icon, goal_required_set, goal_required_module, goal_mode, goal_scoring_side, catalog_version FROM wingspan_api
+
+  - changeSet:
+      id: wingspan_api--0003
+      author: ben
+      changes:
+        - sqlFile:
+            path: roles/wingspan_api--0003.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+      rollback:
+        - sql:
+            sql: AWS IAM REVOKE wingspan_api FROM '${api_role_arn}'
