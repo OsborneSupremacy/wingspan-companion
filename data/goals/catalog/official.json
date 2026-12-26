@@ -231,7 +231,7 @@
         "blue"
       ],
       "category": "eggs",
-      "similarityGroup": "eggs-in-nest",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -265,7 +265,7 @@
         "blue"
       ],
       "category": "eggs",
-      "similarityGroup": "eggs-in-nest",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -299,7 +299,7 @@
         "blue"
       ],
       "category": "eggs",
-      "similarityGroup": "eggs-in-nest",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -333,7 +333,7 @@
         "blue"
       ],
       "category": "eggs",
-      "similarityGroup": "eggs-in-nest",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -368,7 +368,7 @@
         "blue"
       ],
       "category": "nests",
-      "similarityGroup": "nest-birds-with-eggs",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -403,7 +403,7 @@
         "blue"
       ],
       "category": "nests",
-      "similarityGroup": "nest-birds-with-eggs",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -438,7 +438,7 @@
         "blue"
       ],
       "category": "nests",
-      "similarityGroup": "nest-birds-with-eggs",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -473,7 +473,7 @@
         "blue"
       ],
       "category": "nests",
-      "similarityGroup": "nest-birds-with-eggs",
+      "similarityGroup": "eggs-and-nests",
       "difficulty": null,
       "birdShare": null,
       "status": "approved",
@@ -1796,12 +1796,12 @@
     },
     {
       "id": "ame-lane-drop",
-      "title": "Hummingbird orange drop lane",
+      "title": "Hummingbird ruby lane",
       "cardLabel": "",
       "icons": [
         "symbol-drop"
       ],
-      "notes": "Compare how far your marker has climbed in the orange drop lane of your hummingbird track.",
+      "notes": "Compare how far your marker has climbed in the ruby lane of your hummingbird track.",
       "friendlyVariant": null,
       "tiebreaker": null,
       "source": {
@@ -1870,12 +1870,12 @@
     },
     {
       "id": "ame-lane-gem",
-      "title": "Hummingbird green gem lane",
+      "title": "Hummingbird emerald lane",
       "cardLabel": "",
       "icons": [
         "symbol-gem"
       ],
-      "notes": "Compare how far your marker has climbed in the green gem lane of your hummingbird track.",
+      "notes": "Compare how far your marker has climbed in the emerald lane of your hummingbird track.",
       "friendlyVariant": null,
       "tiebreaker": null,
       "source": {

@@ -3,7 +3,7 @@
     {
       "id": "gen-full-house",
       "title": "Full House",
-      "cardLabel": "'Full house'",
+      "cardLabel": "Full house",
       "icons": [],
       "notes": "Count your birds whose nests are full: they hold as many eggs as their egg limit. Birds with an egg limit of 0 don't count.",
       "friendlyVariant": "Birds one egg short of full also count.",
@@ -45,7 +45,7 @@
     {
       "id": "gen-empty-nest",
       "title": "Empty Nest",
-      "cardLabel": "'Empty nest'",
+      "cardLabel": "Empty nest",
       "icons": [],
       "notes": "Count your birds with an egg limit of 3 or more that have no eggs on them.",
       "friendlyVariant": "Any bird with room for 3 or more eggs counts, eggs or not.",
@@ -88,7 +88,7 @@
     {
       "id": "gen-all-eggs-one-basket",
       "title": "All Your Eggs in One Basket",
-      "cardLabel": "'All your eggs in one basket'",
+      "cardLabel": "All your eggs in one basket",
       "icons": [],
       "notes": "Count the eggs on your single most-loaded bird.",
       "friendlyVariant": null,
@@ -128,7 +128,7 @@
     {
       "id": "gen-eggs-many-baskets",
       "title": "Eggs in Many Baskets",
-      "cardLabel": "'Eggs in many baskets'",
+      "cardLabel": "Eggs in many baskets",
       "icons": [],
       "notes": "Count your birds holding exactly one egg.",
       "friendlyVariant": "Birds holding exactly two eggs also count.",
@@ -170,7 +170,7 @@
     {
       "id": "gen-feather-your-nest",
       "title": "Feather Your Nest",
-      "cardLabel": "'Feather your nest'",
+      "cardLabel": "Feather your nest",
       "icons": [],
       "notes": "Count the eggs on your birds worth 5 or more points.",
       "friendlyVariant": null,
@@ -257,7 +257,7 @@
     {
       "id": "gen-pecking-order",
       "title": "Pecking Order",
-      "cardLabel": "'Pecking order'",
+      "cardLabel": "Pecking order",
       "icons": [],
       "notes": "Find your longest run of birds side by side in one row where each bird is worth more points than the bird to its left. Score the number of birds in that run.",
       "friendlyVariant": "Equal point values don't break the run.",
@@ -299,7 +299,7 @@
     {
       "id": "gen-even-keel",
       "title": "Even Keel",
-      "cardLabel": "'Even keel'",
+      "cardLabel": "Even keel",
       "icons": [],
       "notes": "Count the birds in your shortest habitat row.",
       "friendlyVariant": null,
@@ -341,7 +341,7 @@
     {
       "id": "gen-fair-weather-friends",
       "title": "Fair-Weather Friends",
-      "cardLabel": "'Fair-weather friends'",
+      "cardLabel": "Fair-weather friends",
       "icons": [],
       "notes": "Count your birds whose cards show only one habitat.",
       "friendlyVariant": null,
@@ -383,7 +383,7 @@
     {
       "id": "gen-full-spectrum",
       "title": "Full Spectrum",
-      "cardLabel": "'Full spectrum'",
+      "cardLabel": "Full spectrum",
       "icons": [],
       "notes": "Count complete sets of three birds: one brown-power, one pink-power and one white-power (or no-power) bird. Each bird counts in only one set.",
       "friendlyVariant": "Teal and yellow powers can stand in for any color.",
@@ -425,7 +425,7 @@
     {
       "id": "gen-safety-in-numbers",
       "title": "Safety in Numbers",
-      "cardLabel": "'Safety in numbers'",
+      "cardLabel": "Safety in numbers",
       "icons": [],
       "notes": "Count your birds whose power tucks cards, whether or not anything is tucked under them yet.",
       "friendlyVariant": null,
@@ -467,7 +467,7 @@
     {
       "id": "gen-squirrel-it-away",
       "title": "Squirrel It Away",
-      "cardLabel": "'Squirrel it away'",
+      "cardLabel": "Squirrel it away",
       "icons": [],
       "notes": "Count your birds whose power caches food, whether or not anything is cached on them yet.",
       "friendlyVariant": null,
@@ -509,7 +509,7 @@
     {
       "id": "gen-clutch-performance",
       "title": "Clutch Performance",
-      "cardLabel": "'Clutch performance'",
+      "cardLabel": "Clutch performance",
       "icons": [],
       "notes": "Count your birds whose power lays eggs, on themselves or on other birds.",
       "friendlyVariant": null,
@@ -551,7 +551,7 @@
     {
       "id": "gen-varied-diet",
       "title": "Varied Diet",
-      "cardLabel": "'Varied diet'",
+      "cardLabel": "Varied diet",
       "icons": [],
       "notes": "Count how many different food types appear in your birds' costs. Wild doesn't count; nectar does.",
       "friendlyVariant": null,
@@ -593,7 +593,7 @@
     {
       "id": "gen-eat-like-a-bird",
       "title": "Eat Like a Bird",
-      "cardLabel": "'Eat like a bird'",
+      "cardLabel": "Eat like a bird",
       "icons": [],
       "notes": "Count your birds that cost 1 food or less. A slash (either-or) cost counts as 1.",
       "friendlyVariant": null,
@@ -635,7 +635,7 @@
     {
       "id": "gen-big-appetite",
       "title": "Big Appetite",
-      "cardLabel": "'Big appetite'",
+      "cardLabel": "Big appetite",
       "icons": [],
       "notes": "Count your birds that cost 3 or more food. A slash (either-or) cost counts as 1.",
       "friendlyVariant": null,
@@ -677,7 +677,7 @@
     {
       "id": "gen-sweet-tooth",
       "title": "Sweet Tooth",
-      "cardLabel": "'Sweet tooth'",
+      "cardLabel": "Sweet tooth",
       "icons": [],
       "notes": "Count your birds with nectar in their food cost.",
       "friendlyVariant": "Birds with fruit in their cost also count.",
@@ -768,7 +768,7 @@
     {
       "id": "gen-make-yourself-at-home",
       "title": "Make Yourself at Home",
-      "cardLabel": "'Make yourself at home'",
+      "cardLabel": "Make yourself at home",
       "icons": [],
       "notes": "Count your birds with star (wild) nests.",
       "friendlyVariant": "Birds with no nest also count.",
@@ -852,7 +852,7 @@
     {
       "id": "gen-rainy-day",
       "title": "Saving for a Rainy Day",
-      "cardLabel": "'Saving for a rainy day'",
+      "cardLabel": "Saving for a rainy day",
       "icons": [],
       "notes": "Add the food tokens in your supply to the bird cards in your hand. Cached food doesn't count.",
       "friendlyVariant": null,
@@ -892,7 +892,7 @@
     {
       "id": "gen-spread-your-wings",
       "title": "Spread Your Wings",
-      "cardLabel": "'Spread your wings'",
+      "cardLabel": "Spread your wings",
       "icons": [],
       "notes": "Count how many different actions you took this round: play a bird, gain food, lay eggs, draw cards (at most 4).",
       "friendlyVariant": null,
@@ -979,7 +979,7 @@
     {
       "id": "gen-top-bird",
       "title": "Top Bird",
-      "cardLabel": "'Top bird'",
+      "cardLabel": "Top bird",
       "icons": [],
       "notes": "Score the point value of your single most valuable bird.",
       "friendlyVariant": null,
@@ -1021,7 +1021,7 @@
     {
       "id": "gen-spread-eagle",
       "title": "Spread Eagle",
-      "cardLabel": "'Spread eagle'",
+      "cardLabel": "Spread eagle",
       "icons": [],
       "notes": "Your single widest wingspan wins. '*' wingspans don't count.",
       "friendlyVariant": null,
@@ -1062,7 +1062,7 @@
     {
       "id": "gen-taking-flight",
       "title": "Taking Flight",
-      "cardLabel": "'Taking flight'",
+      "cardLabel": "Taking flight",
       "icons": [],
       "notes": "Count your birds pictured in flight. Judged from the card art; when players disagree, it doesn't count.",
       "friendlyVariant": "Birds with their wings spread also count.",
@@ -1104,7 +1104,7 @@
     {
       "id": "gen-twos-company",
       "title": "Two's Company",
-      "cardLabel": "'Two's company'",
+      "cardLabel": "Two's company",
       "icons": [],
       "notes": "Count your cards whose art shows two or more birds.",
       "friendlyVariant": null,
@@ -1146,7 +1146,7 @@
     {
       "id": "gen-mouth-full",
       "title": "Don't Talk with Your Mouth Full",
-      "cardLabel": "'Don't talk with your mouth full'",
+      "cardLabel": "Don't talk with your mouth full",
       "icons": [],
       "notes": "Count your birds pictured holding food or prey. Judged from the card art; when players disagree, it doesn't count.",
       "friendlyVariant": "Birds pictured at a flower, feeder or on the hunt also count.",
@@ -1188,7 +1188,7 @@
     {
       "id": "gen-keep-it-short",
       "title": "Keep It Short",
-      "cardLabel": "'Keep it short'",
+      "cardLabel": "Keep it short",
       "icons": [],
       "notes": "Count your birds whose common name is a single word (Osprey, Killdeer, Bobolink).",
       "friendlyVariant": "Two-word names count if one word is Common, Great or Lesser.",
@@ -1230,7 +1230,7 @@
     {
       "id": "gen-long-winded",
       "title": "Long-Winded",
-      "cardLabel": "'Long-winded'",
+      "cardLabel": "Long-winded",
       "icons": [],
       "notes": "Count your birds whose common name has three or more words. A hyphenated word counts as one word.",
       "friendlyVariant": null,
@@ -1272,7 +1272,7 @@
     {
       "id": "gen-alphabet-soup",
       "title": "Alphabet Soup",
-      "cardLabel": "'Alphabet soup'",
+      "cardLabel": "Alphabet soup",
       "icons": [],
       "notes": "Count how many different letters start your birds' common names. Ignore Common, Great and Lesser.",
       "friendlyVariant": "Any word in a name can supply its letter.",
@@ -1314,7 +1314,7 @@
     {
       "id": "gen-menu-in-the-name",
       "title": "Menu in the Name",
-      "cardLabel": "'Menu in the name'",
+      "cardLabel": "Menu in the name",
       "icons": [],
       "notes": "Count your birds whose common name includes another (non-bird) animal: Flycatcher, Kingfisher, Oystercatcher, Bee-eater, Snail Kite.",
       "friendlyVariant": "Any food word also counts (Seedeater, Fruitcrow).",
@@ -1356,7 +1356,7 @@
     {
       "id": "gen-body-language",
       "title": "Body Language",
-      "cardLabel": "'Body language'",
+      "cardLabel": "Body language",
       "icons": [],
       "notes": "Count your birds whose common name includes a body part: bill, beak, tail, wing, throat, crown, head, breast, back, belly, eye and so on.",
       "friendlyVariant": null,
@@ -1398,7 +1398,7 @@
     {
       "id": "gen-size-matters",
       "title": "Size Matters",
-      "cardLabel": "'Size matters'",
+      "cardLabel": "Size matters",
       "icons": [],
       "notes": "Count your birds whose common name includes a size word: Great, Greater, Lesser, Least, Little, Giant, Dwarf or Pygmy.",
       "friendlyVariant": "Long, Short and Tiny count too.",
@@ -1440,7 +1440,7 @@
     {
       "id": "gen-garden-variety",
       "title": "Garden Variety",
-      "cardLabel": "'Garden variety'",
+      "cardLabel": "Garden variety",
       "icons": [],
       "notes": "Count the lanes on your hummingbird track where your marker has left the start.",
       "friendlyVariant": null,
@@ -1486,7 +1486,7 @@
     {
       "id": "gen-high-flyer",
       "title": "High Flyer",
-      "cardLabel": "'High flyer'",
+      "cardLabel": "High flyer",
       "icons": [],
       "notes": "Count how far your furthest-advanced marker has climbed on your hummingbird track.",
       "friendlyVariant": null,
@@ -1530,7 +1530,7 @@
     {
       "id": "gen-duet-rubbing-shoulders",
       "title": "Rubbing Shoulders",
-      "cardLabel": "'Rubbing shoulders'",
+      "cardLabel": "Rubbing shoulders",
       "icons": [],
       "notes": "Count your duet tokens that touch at least one of your opponent's tokens.",
       "friendlyVariant": null,
@@ -1570,7 +1570,7 @@
     {
       "id": "gen-duet-island-hopping",
       "title": "Island Hopping",
-      "cardLabel": "'Island hopping'",
+      "cardLabel": "Island hopping",
       "icons": [],
       "notes": "Count your separate groups of duet tokens. Tokens that touch belong to the same group.",
       "friendlyVariant": null,
@@ -1610,7 +1610,7 @@
     {
       "id": "gen-duet-feature-creature",
       "title": "Feature Creature",
-      "cardLabel": "'Feature creature'",
+      "cardLabel": "Feature creature",
       "icons": [],
       "notes": "Count your duet tokens on spaces showing a bird feature: beak direction, wingspan or egg.",
       "friendlyVariant": null,
@@ -1650,7 +1650,7 @@
     {
       "id": "gen-duet-habitat-hopper",
       "title": "Habitat Hopper",
-      "cardLabel": "'Habitat hopper'",
+      "cardLabel": "Habitat hopper",
       "icons": [],
       "notes": "Count your duet tokens in whichever habitat (forest, grassland or wetland) holds the fewest of them.",
       "friendlyVariant": null,

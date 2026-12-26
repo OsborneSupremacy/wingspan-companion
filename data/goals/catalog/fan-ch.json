@@ -536,7 +536,7 @@
     {
       "id": "ch-ducks-in-a-row",
       "title": "Get Your Ducks in a Row",
-      "cardLabel": "'Get your ducks in a row'",
+      "cardLabel": "Get your ducks in a row",
       "icons": [],
       "notes": "Most duck-like birds in any single row; they don't need to be next to each other. Grebes, loons, coots and anything at least two players agree looks duck-ish all count.",
       "friendlyVariant": null,
@@ -567,7 +567,7 @@
     {
       "id": "ch-sitting-duck",
       "title": "Sitting Duck",
-      "cardLabel": "'Sitting duck'",
+      "cardLabel": "Sitting duck",
       "icons": [],
       "notes": "Count true ducks, plus any bird pictured sitting: on a nest, perched, or floating. Standing or flying birds don't count.",
       "friendlyVariant": null,
@@ -598,7 +598,7 @@
     {
       "id": "ch-bird-in-the-hand",
       "title": "A Bird in the Hand…",
-      "cardLabel": "'A bird in the hand…'",
+      "cardLabel": "A bird in the hand…",
       "icons": [],
       "notes": "Score the bird cards in your hand plus each pair of birds you've played. Any two played birds make a pair; a card showing two birds is a pair by itself.",
       "friendlyVariant": null,
@@ -629,7 +629,7 @@
     {
       "id": "ch-cold-turkey",
       "title": "Cold Turkey",
-      "cardLabel": "'Cold turkey'",
+      "cardLabel": "Cold turkey",
       "icons": [],
       "notes": "+1 for each unspent egg, food and card in your supply (cached food excluded). −2 for every bird you've played so far. Highest total wins.",
       "friendlyVariant": null,
@@ -659,7 +659,7 @@
     {
       "id": "ch-as-the-crow-flies",
       "title": "As the Crow Flies",
-      "cardLabel": "'As the crow flies'",
+      "cardLabel": "As the crow flies",
       "icons": [],
       "notes": "Count corvids: names with crow, raven, magpie, rook, jackdaw, jay or nutcracker (magpie-robins and magpie-larks too).",
       "friendlyVariant": "Any bird pictured in flight also counts.",
@@ -690,7 +690,7 @@
     {
       "id": "ch-night-owl",
       "title": "Night Owl",
-      "cardLabel": "'Night owl'",
+      "cardLabel": "Night owl",
       "icons": [],
       "notes": "Count birds whose names contain owl, owlet, night or frogmouth (so Scrubfowl, Junglefowl, Malleefowl and Peafowl count), plus any bird in the last three slots of a habitat. An owl-named bird in those slots counts twice.",
       "friendlyVariant": "Any name containing the letters O, W and L counts.",
@@ -721,7 +721,7 @@
     {
       "id": "ch-eagle-eye",
       "title": "Eagle Eye",
-      "cardLabel": "'Eagle eye'",
+      "cardLabel": "Eagle eye",
       "icons": [],
       "notes": "Count raptors by name: eagle, kite, kestrel, buzzard, vulture, harrier, osprey, merlin, caracara, hobby or condor (eagle-owls count). Birds with a tucked card count twice.",
       "friendlyVariant": "Any name with two E's and a Y counts.",
@@ -752,7 +752,7 @@
     {
       "id": "ch-wild-goose-chase",
       "title": "A Wild Goose Chase",
-      "cardLabel": "'A wild goose chase'",
+      "cardLabel": "A wild goose chase",
       "icons": [],
       "notes": "Count geese, swans, and birds with a wild food symbol in their cost.",
       "friendlyVariant": null,
@@ -783,7 +783,7 @@
     {
       "id": "ch-chicken-and-egg",
       "title": "Chicken & Egg",
-      "cardLabel": "'Chicken & egg'",
+      "cardLabel": "Chicken & egg",
       "icons": [],
       "notes": "Count birds with an egg limit of 1 that have an egg. Red Junglefowl is the one exception allowed, and it counts twice.",
       "friendlyVariant": "Birds with an egg limit of 2 holding exactly one egg also count.",
@@ -814,7 +814,7 @@
     {
       "id": "ch-early-bird",
       "title": "Early Bird Gets the Worm",
-      "cardLabel": "'Early bird gets the worm'",
+      "cardLabel": "Early bird gets the worm",
       "icons": [],
       "notes": "Count birds in the first two slots of each row that have an invertebrate in their cost (wild doesn't count). An outright winner also gains one invertebrate.",
       "friendlyVariant": null,
@@ -844,7 +844,7 @@
     {
       "id": "ch-little-birdie",
       "title": "A Little Birdie Told Me",
-      "cardLabel": "'A little birdie told me'",
+      "cardLabel": "A little birdie told me",
       "icons": [],
       "notes": "Count birds with a wingspan of 20 cm or less. Birds with a '*' wingspan count.",
       "friendlyVariant": null,
@@ -875,7 +875,7 @@
     {
       "id": "ch-two-birds-one-stone",
       "title": "Two Birds with One Stone",
-      "cardLabel": "'Two birds with one stone'",
+      "cardLabel": "Two birds with one stone",
       "icons": [],
       "notes": "Count birds that let you play another bird (when played, at round end or at game end), birds that let you pay their cost with tucked cards, birds that can be played sideways across two spaces, and cards that show two birds.",
       "friendlyVariant": "Any power that draws 2 or more cards also counts.",
@@ -906,7 +906,7 @@
     {
       "id": "ch-birds-of-a-feather",
       "title": "Birds of a Feather, Flock Together",
-      "cardLabel": "'Birds of a feather, flock together'",
+      "cardLabel": "Birds of a feather, flock together",
       "icons": [],
       "notes": "Score your largest group of birds that share the same point value. Where they sit doesn't matter.",
       "friendlyVariant": null,
@@ -937,7 +937,7 @@
     {
       "id": "ch-doves-and-hawks",
       "title": "Doves & Hawks",
-      "cardLabel": "'Doves & hawks'",
+      "cardLabel": "Doves & hawks",
       "icons": [],
       "notes": "Count birds whose names contain dove, pigeon, hawk or falcon. Kererū counts as a pigeon, the Luzon Bleeding-heart as a dove, and the Eurasian Hobby and Merlin as hawks.",
       "friendlyVariant": "Any bird that gives something to another player or takes something from a neighbour also counts.",
