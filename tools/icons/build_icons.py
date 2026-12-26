@@ -11,7 +11,7 @@ FOREST, GRASS, WET = "#2f6b3f", "#d9a521", "#2f6fae"
 NEST, NEST_LIGHT = "#7a5534", "#a77c55"
 INVERT, SEED, FRUIT, FISH, RODENT = "#5f8f2f", "#c89b3c", "#b8323a", "#2a86b8", "#7d6e62"
 POWER = {"brown": "#8b5a2b", "pink": "#e07aa6", "teal": "#2a9d8f", "yellow": "#e8c22e", "white": PAPER}
-LANE = {"bee": "#e9b21e", "flower": "#a2329b", "gem": "#2f8a4c", "drop": "#e0632a", "diamond": "#8fc3e8"}
+LANE = {"bee": "#e9b21e", "flower": "#a2329b", "gem": "#2f8a4c", "drop": "#b3123d", "diamond": "#8fc3e8"}
 SW = 2.5  # standard outline width
 
 icons = {}
@@ -313,7 +313,7 @@ def _():
 @icon("symbol-drop")
 def _():
     return f'<path d="M24 4 C24 4 38 20 38 30 C38 38 32 44 24 44 C16 44 10 38 10 30 C10 20 24 4 24 4 Z" fill="{LANE["drop"]}"/>' \
-           f'<path d="M17 31 C17 35 19 37 22 38" stroke="#f6b08f" stroke-width="2.4" fill="none"/>'
+           f'<path d="M17 31 C17 35 19 37 22 38" stroke="#f3b3c3" stroke-width="2.4" fill="none"/>'
 
 
 @icon("symbol-diamond")

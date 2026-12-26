@@ -3,7 +3,7 @@
     {
       "id": "fan-odd-duck",
       "title": "Odd Duck",
-      "cardLabel": "'Odd duck'",
+      "cardLabel": "Odd duck",
       "icons": [],
       "notes": "Count your birds with odd point values; subtract 1 for each bird with an even point value.",
       "friendlyVariant": "Even-valued birds don't subtract.",
@@ -33,7 +33,7 @@
     {
       "id": "fan-birds-of-a-letter",
       "title": "Birds of a Letter",
-      "cardLabel": "'Birds of a letter'",
+      "cardLabel": "Birds of a letter",
       "icons": [],
       "notes": "Most birds whose common names start with the same letter. Ignore Common, Great and Lesser.",
       "friendlyVariant": "Any word in the name can supply the letter.",

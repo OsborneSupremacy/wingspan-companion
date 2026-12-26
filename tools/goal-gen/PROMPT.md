@@ -11,7 +11,7 @@ Generate **[N]** new Wingspan end-of-round goals as batch **[batch-00X]**, follo
 2. Count goals per `category`, per `scoringSides` and per set/module. Aim the batch at the thinnest areas. This time, also focus on: **[themes, or "none"]**.
 
 **Every goal must have:**
-- `cardLabel` ≤ 44 characters that fits a 1-inch card. Name-style goals use a bird idiom or pun in quotes (`'Sitting duck'`). Icon-style goals use only keys from `assets/icons/`; add new icons only if the batch truly needs them, and say so.
+- `cardLabel` ≤ 44 characters that fits a 1-inch card. Name-style goals use a bird idiom or pun, without quotes around it (`Sitting duck`). Icon-style goals use only keys from `assets/icons/`; add new icons only if the batch truly needs them, and say so.
 - `notes` that a player can apply at the table without arguing: say exactly what counts, give examples, and settle edge cases (star nests, slash costs, `*` wingspans, wild food, hyphenated names).
 - A structured `measure`.
 - A `tiebreaker` when ties are likely, and a `friendlyVariant` when an easier version helps.

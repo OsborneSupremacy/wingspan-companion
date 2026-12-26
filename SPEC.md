@@ -35,14 +35,14 @@ An unofficial, ad-free companion web app for the board game *Wingspan*. The firs
 |---|---|
 | **Set** | A product that adds content: `core`, `european`, `oceania`, `asia`, `americas`. |
 | **Module** | An optional part of a set that can be played or left out. Release 1 has one: `hummingbirds` (Americas). The hummingbird goals need it. |
-| **Hummingbird track** | Each player's track has five lanes: bee, purple flower, green gem, orange drop and diamond. A marker climbs each lane. The five symbol-only goal tiles compare how far your marker has climbed in that lane. "Hummingbird points" compares the points you'd score from hummingbirds right now. |
+| **Hummingbird track** | Each player's track has five lanes: bee, purple flower, emerald, ruby and diamond. A marker climbs each lane. The five symbol-only goal tiles compare how far your marker has climbed in that lane. "Hummingbird points" compares the points you'd score from hummingbirds right now. |
 | **Game mode** | `standard` or `duet` (Wingspan Asia's two-player duet mode). A standard game uses the main goal board (green or blue side). A duet game uses **only** the duet board: a hex map of symbol spaces where players place duet tokens, with its own four round slots. The main goal board isn't used. |
 | **Duet goals** | Goals with the duet-token (yin-yang) symbol work only in duet mode. Standard goals can also fill duet-board slots, so duet games mix the two. The duet board ranks the players on each goal (like the green side), so only standard goals that work on the green side are eligible. |
 | **Goal board side** | Standard mode only. `green`: players are ranked on each goal, and points rise each round. `blue`: 1 point per qualifying item, up to 5. The owner switches sides from game to game, so the app asks every time. |
 | **Goal** | One end-of-round objective. A goal works in one or both modes and, in standard mode, on one or both board sides. |
 | **Goal set** | Four goals assigned to rounds 1–4, together with the mode, sets, modules and board side (standard mode) in use. |
 | **Category** | The broad thing a goal measures. Used to keep a goal set varied (§5). |
-| **Similarity group** | A tag for goals that are close variants of each other (for example Americas "Birds worth odd points" and the fan goal "Odd Duck"). Two goals from the same group never appear together. |
+| **Similarity group** | A tag for goals that are close variants of each other (for example Americas "Birds worth odd points" and the fan goal "Odd Duck"). Two goals from the same group never appear together. A group can span categories: the core "Eggs in … nests" and "…-nest birds with eggs" goals share one. |
 | **Notes** | A short explanation of how the goal scores, printed beside the cards. Required for fan and generated goals, since a 1-inch card has room for only a name (§8). |
 
 ### 2.1 Categories (initial)
@@ -64,7 +64,7 @@ Goals have a lot of freedom: they can include subtraction, tiebreakers and frien
 {
   "id": "ch-chicken-and-egg",           // stable slug, unique
   "title": "Chicken & Egg",             // shown in the app
-  "cardLabel": "'Chicken & egg'",       // the text printed on the 1-inch card (≤ ~44 chars, ≤ 3 short lines)
+  "cardLabel": "Chicken & egg",         // the text printed on the 1-inch card (≤ ~44 chars, ≤ 3 short lines)
   "icons": [],                          // keys into the shared icon set (§8.2); may be empty
   "notes": "Count birds with an egg limit of 1 that have an egg. Red Junglefowl is the one exception allowed, and it counts twice.",
   "friendlyVariant": "Birds with an egg limit of 2 holding exactly one egg also count.",  // optional
@@ -270,7 +270,7 @@ Modeled on the fan sheet the owner already prints: cards on the left, notes on t
 A 1-inch card holds very little, so there are two card styles, chosen per goal:
 
 - **Icon style** (most official-type goals): 1–3 icons plus a short connecting phrase from `cardLabel` ("In", "With", "In food cost of your birds"). Used when the goal can be shown with icons. The label sits below the icons, unless it leads into one: "In", "On", "With" and similar go between the icons, and "Sets of" goes above them.
-- **Name style** (most fan and generated goals): `cardLabel` in quotes, as on the fan tiles ("'Sitting duck'"). The rules live in the notes column.
+- **Name style** (most fan and generated goals): `cardLabel` on its own, without quotes ("Sitting duck"). The rules live in the notes column.
 
 On both styles:
 - A ✦ marks goals with a friendly variant.

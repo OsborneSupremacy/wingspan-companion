@@ -317,4 +317,19 @@ public class GoalSetGeneratorTests
 
         act.Should().Throw<GoalGenerationException>().WithMessage(message);
     }
+
+    /// <summary>
+    /// "Eggs in bowl nests" and "Bowl-nest birds with eggs" are in different categories, but feel like the
+    /// same goal.
+    /// </summary>
+    [Fact]
+    public void Generate_RealCatalog_NeverPairsEggAndNestGoals()
+    {
+        var generator = new GoalSetGenerator(TestGoals.RealCatalog());
+
+        for (var seed = 0; seed < 200; seed++)
+            generator.Generate(Green with { Sets = ["core"], Seed = seed }).Goals
+                .Where(goal => goal.Icons.Contains("egg") && goal.Icons.Any(icon => icon.StartsWith("nest-")))
+                .Should().HaveCountLessThan(2, "seed {0}", seed);
+    }
 }

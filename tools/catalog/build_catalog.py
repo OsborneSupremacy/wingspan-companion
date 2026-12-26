@@ -46,11 +46,11 @@ for h in ["forest", "grassland", "wetland"]:
 for n in ["bowl", "cavity", "ground", "platform"]:
     O(f"core-eggs-{n}", f"Eggs in {n} nests", "In", ["egg", f"nest-{n}"],
       f"Count the eggs on your birds with {n} nests. Star (wild) nests count as any nest type.",
-      "eggs", "eggs-in-nest", set="core")
+      "eggs", "eggs-and-nests", set="core")
 for n in ["bowl", "cavity", "ground", "platform"]:
     O(f"core-{n}-birds-with-eggs", f"{n.capitalize()}-nest birds with eggs", "With", [f"nest-{n}", "bird-card", "egg"],
       f"Count your {n}-nest birds that have at least one egg. Star (wild) nests count.",
-      "nests", "nest-birds-with-eggs", set="core")
+      "nests", "eggs-and-nests", set="core")
 O("core-egg-sets", "Sets of eggs in all habitats", "Sets of … in", ["egg-set", "habitat-wetland", "habitat-grassland", "habitat-forest"],
   "A set is one egg in each of your three habitat rows. Count your complete sets.", "eggs", "egg-sets", set="core")
 O("core-total-birds", "Total birds", "Total", ["bird-card"],
@@ -144,7 +144,7 @@ O("ame-total-egg-limits", "Total of egg limits", "Total of egg limits (blue side
 hb = dict(modules=("hummingbirds",), **M)
 O("ame-hummingbird-points", "Hummingbird points", "Hummingbird points", ["hummingbird", "points-feather"],
   "Count the hummingbird points you'd score right now.", "expansion-mechanic", "hummingbird-points", **hb)
-for slug, name in [("bee", "bee"), ("drop", "orange drop"), ("diamond", "diamond"), ("gem", "green gem"), ("flower", "purple flower")]:
+for slug, name in [("bee", "bee"), ("drop", "ruby"), ("diamond", "diamond"), ("gem", "emerald"), ("flower", "purple flower")]:
     O(f"ame-lane-{slug}", f"Hummingbird {name} lane", "", [f"symbol-{slug}"],
       f"Compare how far your marker has climbed in the {name} lane of your hummingbird track.",
       "expansion-mechanic", "hummingbird-lane", **hb)
@@ -186,58 +186,58 @@ F("ch-pink-teal-yellow-powers", "Pink, teal or yellow powers", "Pink, teal or ye
 F("ch-single-food-type-2plus", "2+ food, one type only", "With food cost of 2+ & only 1 type", ["bird-card", "food-any"],
   "Count your birds whose cost is 2 or more food, all of a single type.", "food", "food-cost-shape")
 
-F("ch-ducks-in-a-row", "Get Your Ducks in a Row", "'Get your ducks in a row'", [],
+F("ch-ducks-in-a-row", "Get Your Ducks in a Row", "Get your ducks in a row", [],
   "Most duck-like birds in any single row; they don't need to be next to each other. Grebes, loons, coots and anything at least two players agree looks duck-ish all count.",
   "names-and-novelty", "duck", tiebreaker="Longest unbroken run in a row.", share=0.06)
-F("ch-sitting-duck", "Sitting Duck", "'Sitting duck'", [],
+F("ch-sitting-duck", "Sitting Duck", "Sitting duck", [],
   "Count true ducks, plus any bird pictured sitting: on a nest, perched, or floating. Standing or flying birds don't count.",
   "bird-art", "duck")
-F("ch-bird-in-the-hand", "A Bird in the Hand…", "'A bird in the hand…'", [],
+F("ch-bird-in-the-hand", "A Bird in the Hand…", "A bird in the hand…", [],
   "Score the bird cards in your hand plus each pair of birds you've played. Any two played birds make a pair; a card showing two birds is a pair by itself.",
   "cards", "cards-in-hand")
-F("ch-cold-turkey", "Cold Turkey", "'Cold turkey'", [],
+F("ch-cold-turkey", "Cold Turkey", "Cold turkey", [],
   "+1 for each unspent egg, food and card in your supply (cached food excluded). −2 for every bird you've played so far. Highest total wins.",
   "resources", "cold-turkey", sides=GREEN)
-F("ch-as-the-crow-flies", "As the Crow Flies", "'As the crow flies'", [],
+F("ch-as-the-crow-flies", "As the Crow Flies", "As the crow flies", [],
   "Count corvids: names with crow, raven, magpie, rook, jackdaw, jay or nutcracker (magpie-robins and magpie-larks too).",
   "names-and-novelty", "name-corvid", tiebreaker="More habitats containing a corvid.",
   friendly="Any bird pictured in flight also counts.", share=0.03)
-F("ch-night-owl", "Night Owl", "'Night owl'", [],
+F("ch-night-owl", "Night Owl", "Night owl", [],
   "Count birds whose names contain owl, owlet, night or frogmouth (so Scrubfowl, Junglefowl, Malleefowl and Peafowl count), plus any bird in the last three slots of a habitat. An owl-named bird in those slots counts twice.",
   "names-and-novelty", "name-owl", friendly="Any name containing the letters O, W and L counts.")
-F("ch-eagle-eye", "Eagle Eye", "'Eagle eye'", [],
+F("ch-eagle-eye", "Eagle Eye", "Eagle eye", [],
   "Count raptors by name: eagle, kite, kestrel, buzzard, vulture, harrier, osprey, merlin, caracara, hobby or condor (eagle-owls count). Birds with a tucked card count twice.",
   "names-and-novelty", "name-raptor", friendly="Any name with two E's and a Y counts.", share=0.05)
-F("ch-wild-goose-chase", "A Wild Goose Chase", "'A wild goose chase'", [],
+F("ch-wild-goose-chase", "A Wild Goose Chase", "A wild goose chase", [],
   "Count geese, swans, and birds with a wild food symbol in their cost.",
   "names-and-novelty", "name-goose", share=0.18)
-F("ch-chicken-and-egg", "Chicken & Egg", "'Chicken & egg'", [],
+F("ch-chicken-and-egg", "Chicken & Egg", "Chicken & egg", [],
   "Count birds with an egg limit of 1 that have an egg. Red Junglefowl is the one exception allowed, and it counts twice.",
   "eggs", "egg-limit-1", friendly="Birds with an egg limit of 2 holding exactly one egg also count.", share=0.08)
-F("ch-early-bird", "Early Bird Gets the Worm", "'Early bird gets the worm'", [],
+F("ch-early-bird", "Early Bird Gets the Worm", "Early bird gets the worm", [],
   "Count birds in the first two slots of each row that have an invertebrate in their cost (wild doesn't count). An outright winner also gains one invertebrate.",
   "food", "food-symbol-in-cost", sides=GREEN, tiebreaker="Most invertebrate symbols.")
-F("ch-little-birdie", "A Little Birdie Told Me", "'A little birdie told me'", [],
+F("ch-little-birdie", "A Little Birdie Told Me", "A little birdie told me", [],
   "Count birds with a wingspan of 20 cm or less. Birds with a '*' wingspan count.",
   "bird-attributes", "wingspan-threshold", share=0.14)
-F("ch-two-birds-one-stone", "Two Birds with One Stone", "'Two birds with one stone'", [],
+F("ch-two-birds-one-stone", "Two Birds with One Stone", "Two birds with one stone", [],
   "Count birds that let you play another bird (when played, at round end or at game end), birds that let you pay their cost with tucked cards, birds that can be played sideways across two spaces, and cards that show two birds.",
   "powers", "two-birds", friendly="Any power that draws 2 or more cards also counts.", share=0.07)
-F("ch-birds-of-a-feather", "Birds of a Feather, Flock Together", "'Birds of a feather, flock together'", [],
+F("ch-birds-of-a-feather", "Birds of a Feather, Flock Together", "Birds of a feather, flock together", [],
   "Score your largest group of birds that share the same point value. Where they sit doesn't matter.",
   "bird-attributes", "point-values")
-F("ch-doves-and-hawks", "Doves & Hawks", "'Doves & hawks'", [],
+F("ch-doves-and-hawks", "Doves & Hawks", "Doves & hawks", [],
   "Count birds whose names contain dove, pigeon, hawk or falcon. Kererū counts as a pigeon, the Luzon Bleeding-heart as a dove, and the Eurasian Hobby and Merlin as hawks.",
   "names-and-novelty", "name-raptor", friendly="Any bird that gives something to another player or takes something from a neighbour also counts.", share=0.05)
 
 # ---------------------------------------------------------------- fan: house card
 HOUSE = "Fan-made card (creator unknown)"
 house = [
-    goal("fan-odd-duck", "Odd Duck", "'Odd duck'", [],
+    goal("fan-odd-duck", "Odd Duck", "Odd duck", [],
          "Count your birds with odd point values; subtract 1 for each bird with an even point value.",
          "bird-attributes", "point-parity", source="fan", credit=HOUSE, requires=[], sides=GREEN,
          tiebreaker="Highest single odd-valued bird.", friendly="Even-valued birds don't subtract."),
-    goal("fan-birds-of-a-letter", "Birds of a Letter", "'Birds of a letter'", [],
+    goal("fan-birds-of-a-letter", "Birds of a Letter", "Birds of a letter", [],
          "Most birds whose common names start with the same letter. Ignore Common, Great and Lesser.",
          "names-and-novelty", "name-letter", source="fan", credit=HOUSE, requires=[], sides=GREEN,
          tiebreaker="Second-largest same-letter group.", friendly="Any word in the name can supply the letter."),

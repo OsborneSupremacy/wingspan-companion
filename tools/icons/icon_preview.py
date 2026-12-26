@@ -70,7 +70,7 @@ MOCKS = [
     ("Bowl birds with eggs", card_svg([["nest-bowl", "bird-card"], "LABEL", ["egg"]], ["WITH"], mark="core")),
     ("Fish + rodent in cost", card_svg([["food-fish", "plus", "food-rodent"], "LABEL"], ["IN FOOD COST", "OF YOUR BIRDS"], mark="OE")),
     ("Tokens on edge (duet)", card_svg([["duet-token"], "LABEL", ["map-edge"]], ["ON EDGE OF MAP"], duet=True, mark="A")),
-    ("Sitting Duck (name style)", card_svg([], ["'SITTING", "DUCK'"], name_style=True, mark="fan")),
+    ("Sitting Duck (name style)", card_svg([], ["SITTING", "DUCK"], name_style=True, mark="fan")),
 ]
 
 CELL, ICON, PAD = 150, 96, 30
