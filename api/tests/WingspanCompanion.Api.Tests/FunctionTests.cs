@@ -124,6 +124,38 @@ public class FunctionTests
         ids.Count(id => DatabaseFixture.RealCatalog.Single(goal => goal.Id == id).IsDuetOnly).Should().Be(3);
     }
 
+    // --- GET /api/goal-sets/pdf ---
+
+    private const string PdfQuery = "r1=core-birds-forest&r2=fan-odd-duck&r3=ch-sitting-duck&r4=core-eggs-bowl&side=green&sets=core";
+
+    private Task<APIGatewayHttpApiV2ProxyResponse> PrintAsync(string? query) => _function.HandleAsync(
+        new APIGatewayHttpApiV2ProxyRequest { RouteKey = "GET /api/goal-sets/pdf", RawQueryString = query },
+        new TestLambdaContext());
+
+    [Fact]
+    public async Task Pdf_ShareLinkQuery_ReturnsACacheablePdf()
+    {
+        var response = await PrintAsync(PdfQuery);
+
+        response.StatusCode.Should().Be(200);
+        response.IsBase64Encoded.Should().BeTrue();
+        response.Headers["Content-Type"].Should().Be("application/pdf");
+        response.Headers["Cache-Control"].Should().Contain("s-maxage");
+        Encoding.ASCII.GetString(Convert.FromBase64String(response.Body), 0, 5).Should().Be("%PDF-");
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("r1=core-birds-forest&side=green")]
+    [InlineData("r1=nope&r2=fan-odd-duck&r3=ch-sitting-duck&r4=core-eggs-bowl&side=green")]
+    public async Task Pdf_InvalidQuery_Returns400(string? query)
+    {
+        var response = await PrintAsync(query);
+
+        response.StatusCode.Should().Be(400);
+        response.Headers["Cache-Control"].Should().Be("no-store");
+    }
+
     // --- GET /api/meta ---
 
     [Fact]

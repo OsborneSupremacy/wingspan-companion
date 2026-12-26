@@ -11,6 +11,7 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\WingspanCompanion.Data\WingspanCompanion.Data.csproj" />
+    <ProjectReference Include="..\WingspanCompanion.Pdf\WingspanCompanion.Pdf.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="WingspanCompanion.Api.Tests" />
