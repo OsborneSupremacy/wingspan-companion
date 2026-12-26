@@ -16,7 +16,7 @@ Release 1 generates a balanced set of four end-of-round goals and prints them as
 | `tools/catalog/build_catalog.py` | Builds the official and fan catalog JSON |
 | `tools/icons/` | `build_icons.py` draws the icons; `icon_preview.py` renders a review sheet |
 | `tools/goal-gen/` | `PROMPT.md` (template for new goal batches) and batch scripts |
-| `api/` | .NET solution: `src/WingspanCompanion.Domain` (catalog, validation, generation, share links), `.Data` (DSQL access), `.Api` (the Lambda), tests, `tools/CatalogCheck` and `tools/CatalogSeed` |
+| `api/` | .NET solution: `src/WingspanCompanion.Domain` (catalog, validation, generation, share links), `.Data` (DSQL access), `.Pdf` (the printable page), `.Api` (the Lambda), tests, `tools/CatalogCheck` and `tools/CatalogSeed` |
 | `db/` | Liquibase changelog for DSQL, one statement per file. Never edit a file that has been applied; add a new one |
 
 Planned, not yet created (see SPEC §7):
@@ -24,7 +24,6 @@ Planned, not yet created (see SPEC §7):
 | Path | Purpose |
 |---|---|
 | `web/` | React + Vite SPA |
-| `api/` (additions) | PDF layout and its endpoint |
 | `infra/` | Terraform |
 | `.github/workflows/` | CI/CD |
 
@@ -39,7 +38,7 @@ The owner favors serverless, scale-to-zero services and avoids always-on ones.
 - **Data:** Aurora DSQL, accessed through the [Aurora DSQL connector for Npgsql](https://github.com/awslabs/aurora-dsql-connectors/tree/main/dotnet/npgsql) (`Amazon.AuroraDsql.Npgsql`). It handles IAM authentication automatically, so don't write token code.
   - Catalog JSON in the repo is the source of truth; each deploy seeds DSQL using `CatalogSeed`, which upserts by `id` and removes goals that are gone.
   - Check the current DSQL docs before changing the schema: one DDL statement per transaction, 3,000 changed rows per transaction, and `REPEATABLE READ` only. Foreign keys are supported.
-- **PDF:** QuestPDF in the Lambda. Cards are 1 in × 1 in on US Letter, with corner cut marks and 1.5 mm bleed, cards on the left and notes on the right. Check QuestPDF's license terms.
+- **PDF:** QuestPDF in the Lambda. Cards are 1 in × 1 in on US Letter, with corner cut marks and 1.5 mm bleed, cards on the left and notes on the right. It uses QuestPDF's free Community license. Card measurements live in `CardSize.cs`.
 - **Infra:** everything in Terraform.
   - Route 53 hosted zone for `ahzborn.com` already exists.
   - The ACM certificate must be in `us-east-1`.

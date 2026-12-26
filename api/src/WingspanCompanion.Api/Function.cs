@@ -5,10 +5,13 @@ using Amazon.AuroraDsql.Npgsql;
 using Amazon.Lambda.APIGatewayEvents;
 using Amazon.Lambda.Core;
 using Amazon.Lambda.Serialization.SystemTextJson;
+using QuestPDF.Fluent;
 using WingspanCompanion.Api;
 using WingspanCompanion.Data;
 using WingspanCompanion.Domain.Catalog;
 using WingspanCompanion.Domain.Generation;
+using WingspanCompanion.Domain.Sharing;
+using WingspanCompanion.Pdf;
 
 [assembly: LambdaSerializer(typeof(SourceGeneratorLambdaJsonSerializer<LambdaJsonContext>))]
 
@@ -46,6 +49,7 @@ public sealed class Function
                 "GET /api/goals" => ListGoals(await GetCatalogAsync(), query),
                 "GET /api/goals/{id}" => GetGoal(await GetCatalogAsync(), request.PathParameters["id"]),
                 "GET /api/goal-sets/generate" => GenerateGoalSet(await GetCatalogAsync(), query),
+                "GET /api/goal-sets/pdf" => PrintGoalSet(await GetCatalogAsync(), request.RawQueryString),
                 "GET /api/meta" => GetMeta(await GetCatalogAsync()),
                 _ => Error(HttpStatusCode.NotFound, "Not found.")
             };
@@ -116,6 +120,34 @@ public sealed class Function
             new GoalSetResponse([.. set.Goals.Select(GoalResponse.From)], set.Seed),
             ApiJsonContext.Default.GoalSetResponse,
             request.Seed is null ? NotCacheable : Cacheable);
+    }
+
+    /// <summary>
+    /// Takes the same query string as a share link, and prints whatever goals it names: whether they make
+    /// a balanced set was decided when it was generated.
+    /// </summary>
+    private static APIGatewayHttpApiV2ProxyResponse PrintGoalSet(CatalogSnapshot catalog, string? query)
+    {
+        if (!GoalSetLink.TryParse(query ?? "", out var link))
+            throw new BadRequestException("The link needs r1 to r4, a side for standard games, and known sets and modules.");
+
+        var goals = link.GoalIds
+            .Select(id => catalog.Goals.FirstOrDefault(goal => goal.Id == id)
+                          ?? throw new BadRequestException($"There's no goal with the id '{id}'."))
+            .ToList();
+
+        return new APIGatewayHttpApiV2ProxyResponse
+        {
+            StatusCode = (int)HttpStatusCode.OK,
+            Body = Convert.ToBase64String(new GoalSheet(goals, link).GeneratePdf()),
+            IsBase64Encoded = true,
+            Headers = new Dictionary<string, string>
+            {
+                ["Content-Type"] = "application/pdf",
+                ["Content-Disposition"] = "inline; filename=\"wingspan-goals.pdf\"",
+                ["Cache-Control"] = Cacheable
+            }
+        };
     }
 
     private static APIGatewayHttpApiV2ProxyResponse GetMeta(CatalogSnapshot catalog) => Json(
