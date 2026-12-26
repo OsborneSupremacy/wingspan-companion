@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/WingspanCompanion.Domain/WingspanCompanion.Domain.csproj" />
+  <Project Path="tests/WingspanCompanion.Domain.Tests/WingspanCompanion.Domain.Tests.csproj" />
+  <Project Path="tools/CatalogCheck/CatalogCheck.csproj" />
+</Solution>
