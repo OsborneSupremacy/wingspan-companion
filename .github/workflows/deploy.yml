@@ -55,21 +55,21 @@ jobs:
 
       - name: Plan
         run: |
-          terraform -chdir=infra init -input=false
-          terraform -chdir=infra plan -input=false -out=tfplan
+          terraform -chdir=iac init -input=false
+          terraform -chdir=iac plan -input=false -out=tfplan
 
       # Before the schema, because a changeset grants database access to the role this creates. When a
       # release adds a column, the new code can run for a moment before the column exists.
       - name: Apply
-        run: terraform -chdir=infra apply -input=false tfplan
+        run: terraform -chdir=iac apply -input=false tfplan
 
       - name: Read the outputs
         run: |
           {
-            echo "DSQL_ENDPOINT=$(terraform -chdir=infra output -raw dsql_endpoint)"
-            echo "API_ROLE_ARN=$(terraform -chdir=infra output -raw api_role_arn)"
-            echo "DISTRIBUTION_ID=$(terraform -chdir=infra output -raw distribution_id)"
-            echo "SITE_URL=$(terraform -chdir=infra output -raw site_url)"
+            echo "DSQL_ENDPOINT=$(terraform -chdir=iac output -raw dsql_endpoint)"
+            echo "API_ROLE_ARN=$(terraform -chdir=iac output -raw api_role_arn)"
+            echo "DISTRIBUTION_ID=$(terraform -chdir=iac output -raw distribution_id)"
+            echo "SITE_URL=$(terraform -chdir=iac output -raw site_url)"
           } >> "$GITHUB_ENV"
 
       - uses: liquibase/setup-liquibase@v3

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publishes the API and zips it where infra/locals.tf expects it.
+# Publishes the API and zips it where iac/locals.tf expects it.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/../api/src/WingspanCompanion.Api"

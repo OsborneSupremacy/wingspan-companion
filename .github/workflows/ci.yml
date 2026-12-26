@@ -45,12 +45,12 @@ jobs:
       - uses: hashicorp/setup-terraform@v4
 
       - name: Check formatting
-        run: terraform -chdir=infra fmt -check -diff
+        run: terraform -chdir=iac fmt -check -diff
 
       # Terraform hashes the Lambda zip even to validate, so an empty one stands in for it.
       - name: Validate
         run: |
           mkdir -p api/src/WingspanCompanion.Api/bin
           touch api/src/WingspanCompanion.Api/bin/WingspanCompanion.Api.zip
-          terraform -chdir=infra init -backend=false -input=false
-          terraform -chdir=infra validate
+          terraform -chdir=iac init -backend=false -input=false
+          terraform -chdir=iac validate

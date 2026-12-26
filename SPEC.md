@@ -239,7 +239,7 @@ Read-only, so `GET` endpoints can be cached by CloudFront.
 - *Considered and rejected:* bundling the catalog JSON into the Lambda. It's simpler for Release 1, but the history and ratings planned for Phase 2 need the database anyway, so DSQL is used from the start.
 
 ### 7.4 Infrastructure and delivery
-- Everything defined in Terraform in `infra/`, following the same patterns as the owner's other apps (ses-ui). State is in the shared `bro-tfstate` bucket.
+- Everything defined in Terraform in `iac/`, following the same patterns as the owner's other apps (ses-ui). State is in the shared `bro-tfstate` bucket.
 - The Route 53 hosted zone for `ahzborn.com` belongs to the landing zone (`ahzborn-aws`), and this app reads its ID from the landing zone's state. This app adds an alias record for `wingspan`, and an ACM certificate in us-east-1.
 - GitHub repo: `OsborneSupremacy/wingspan-companion`. CI/CD with GitHub Actions and AWS OIDC, using the landing zone's `github-actions` role.
   - **CI** runs on pull requests and `main`: tests, catalog check, Terraform formatting and validation.

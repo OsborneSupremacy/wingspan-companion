@@ -21,7 +21,7 @@ The first feature generates a balanced set of four end-of-round goals for a new 
 | `tools/goal-gen/` | Prompt template and scripts for generating goal batches |
 | `api/` | The .NET API, its tests, and the catalog check and seed tools |
 | `db/` | Database schema (Liquibase) |
-| `infra/` | Terraform for the AWS resources |
+| `iac/` | Terraform for the AWS resources |
 
 ## Deploying
 

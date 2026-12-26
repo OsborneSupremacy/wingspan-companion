@@ -18,7 +18,7 @@ Release 1 generates a balanced set of four end-of-round goals and prints them as
 | `tools/goal-gen/` | `PROMPT.md` (template for new goal batches) and batch scripts |
 | `api/` | .NET solution: `src/WingspanCompanion.Domain` (catalog, validation, generation, share links), `.Data` (DSQL access), `.Pdf` (the printable page), `.Api` (the Lambda), tests, `tools/CatalogCheck` and `tools/CatalogSeed` |
 | `db/` | Liquibase changelog for DSQL, one statement per file. Never edit a file that has been applied; add a new one |
-| `infra/` | Terraform. A new API route has to be added to `api_routes` in `locals.tf` as well as to `Function.cs` |
+| `iac/` | Terraform. A new API route has to be added to `api_routes` in `locals.tf` as well as to `Function.cs` |
 | `.github/workflows/` | `ci.yml` checks pull requests and `main`; `deploy.yml` is started by hand |
 | `scripts/build-lambda.sh` | Builds the Lambda zip that Terraform deploys |
 
@@ -62,7 +62,7 @@ Run these from `api/`:
 
 Run these from the repo root:
 
-- Validate the Terraform without AWS access: `./scripts/build-lambda.sh`, then `terraform -chdir=infra init -backend=false` and `terraform -chdir=infra validate`
+- Validate the Terraform without AWS access: `./scripts/build-lambda.sh`, then `terraform -chdir=iac init -backend=false` and `terraform -chdir=iac validate`
 - Deploy `main`: `gh workflow run deploy.yml`. Only when the owner asks
 
 ## Goal catalog rules
