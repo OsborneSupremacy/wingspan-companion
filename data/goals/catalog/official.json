@@ -1,0 +1,1946 @@
+{
+  "goals": [
+    {
+      "id": "core-birds-forest",
+      "title": "Birds in forest",
+      "cardLabel": "In",
+      "icons": [
+        "bird-card",
+        "habitat-forest"
+      ],
+      "notes": "Count the birds in your forest row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "habitat",
+      "similarityGroup": "birds-in-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-birds-grassland",
+      "title": "Birds in grassland",
+      "cardLabel": "In",
+      "icons": [
+        "bird-card",
+        "habitat-grassland"
+      ],
+      "notes": "Count the birds in your grassland row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "habitat",
+      "similarityGroup": "birds-in-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-birds-wetland",
+      "title": "Birds in wetland",
+      "cardLabel": "In",
+      "icons": [
+        "bird-card",
+        "habitat-wetland"
+      ],
+      "notes": "Count the birds in your wetland row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "habitat",
+      "similarityGroup": "birds-in-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-forest",
+      "title": "Eggs in forest",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "habitat-forest"
+      ],
+      "notes": "Count the eggs on birds in your forest row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-grassland",
+      "title": "Eggs in grassland",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "habitat-grassland"
+      ],
+      "notes": "Count the eggs on birds in your grassland row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-wetland",
+      "title": "Eggs in wetland",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "habitat-wetland"
+      ],
+      "notes": "Count the eggs on birds in your wetland row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-bowl",
+      "title": "Eggs in bowl nests",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "nest-bowl"
+      ],
+      "notes": "Count the eggs on your birds with bowl nests. Star (wild) nests count as any nest type.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-nest",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-cavity",
+      "title": "Eggs in cavity nests",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "nest-cavity"
+      ],
+      "notes": "Count the eggs on your birds with cavity nests. Star (wild) nests count as any nest type.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-nest",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-ground",
+      "title": "Eggs in ground nests",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "nest-ground"
+      ],
+      "notes": "Count the eggs on your birds with ground nests. Star (wild) nests count as any nest type.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-nest",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-eggs-platform",
+      "title": "Eggs in platform nests",
+      "cardLabel": "In",
+      "icons": [
+        "egg",
+        "nest-platform"
+      ],
+      "notes": "Count the eggs on your birds with platform nests. Star (wild) nests count as any nest type.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-nest",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-bowl-birds-with-eggs",
+      "title": "Bowl-nest birds with eggs",
+      "cardLabel": "With",
+      "icons": [
+        "nest-bowl",
+        "bird-card",
+        "egg"
+      ],
+      "notes": "Count your bowl-nest birds that have at least one egg. Star (wild) nests count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "nests",
+      "similarityGroup": "nest-birds-with-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-cavity-birds-with-eggs",
+      "title": "Cavity-nest birds with eggs",
+      "cardLabel": "With",
+      "icons": [
+        "nest-cavity",
+        "bird-card",
+        "egg"
+      ],
+      "notes": "Count your cavity-nest birds that have at least one egg. Star (wild) nests count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "nests",
+      "similarityGroup": "nest-birds-with-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-ground-birds-with-eggs",
+      "title": "Ground-nest birds with eggs",
+      "cardLabel": "With",
+      "icons": [
+        "nest-ground",
+        "bird-card",
+        "egg"
+      ],
+      "notes": "Count your ground-nest birds that have at least one egg. Star (wild) nests count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "nests",
+      "similarityGroup": "nest-birds-with-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-platform-birds-with-eggs",
+      "title": "Platform-nest birds with eggs",
+      "cardLabel": "With",
+      "icons": [
+        "nest-platform",
+        "bird-card",
+        "egg"
+      ],
+      "notes": "Count your platform-nest birds that have at least one egg. Star (wild) nests count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "nests",
+      "similarityGroup": "nest-birds-with-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-egg-sets",
+      "title": "Sets of eggs in all habitats",
+      "cardLabel": "Sets of … in",
+      "icons": [
+        "egg-set",
+        "habitat-wetland",
+        "habitat-grassland",
+        "habitat-forest"
+      ],
+      "notes": "A set is one egg in each of your three habitat rows. Count your complete sets.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "egg-sets",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "core-total-birds",
+      "title": "Total birds",
+      "cardLabel": "Total",
+      "icons": [
+        "bird-card"
+      ],
+      "notes": "Count every bird in your preserve.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "core",
+        "credit": null
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "tableau",
+      "similarityGroup": "total-birds",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-birds-tucked-cards",
+      "title": "Birds with tucked cards",
+      "cardLabel": "Birds with tucked cards",
+      "icons": [
+        "bird-card",
+        "tucked-card"
+      ],
+      "notes": "Count your birds that have at least one card tucked under them.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "cards",
+      "similarityGroup": "tucked",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-food-cost-played",
+      "title": "Food cost of played birds",
+      "cardLabel": "Food cost of played",
+      "icons": [
+        "bird-card",
+        "food-any"
+      ],
+      "notes": "Add up the food symbols in the costs of all birds in your preserve. A slash (either/or) cost counts as 1; wild counts as 1.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-cost-total",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-birds-no-eggs",
+      "title": "Birds with no eggs",
+      "cardLabel": "With no",
+      "icons": [
+        "bird-card",
+        "egg"
+      ],
+      "notes": "Count your birds that have no eggs on them.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "birds-without-eggs",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-birds-one-row",
+      "title": "Birds in one row",
+      "cardLabel": "In one row",
+      "icons": [
+        "bird-card",
+        "row"
+      ],
+      "notes": "Count the birds in your fullest habitat row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "tableau",
+      "similarityGroup": "one-row",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-brown-powers",
+      "title": "Brown powers",
+      "cardLabel": "Brown powers",
+      "icons": [
+        "power-brown"
+      ],
+      "notes": "Count your birds with brown (when-activated) powers.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-color",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-white-no-powers",
+      "title": "White & no powers",
+      "cardLabel": "White & no powers",
+      "icons": [
+        "power-white"
+      ],
+      "notes": "Count your birds with white (when-played) powers or no power at all.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-color",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-worth-gt4",
+      "title": "Birds worth more than 4",
+      "cardLabel": "Worth >4",
+      "icons": [
+        "bird-card",
+        "points-feather"
+      ],
+      "notes": "Count your birds worth 5 or more points.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-threshold",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-cards-in-hand",
+      "title": "Cards in hand",
+      "cardLabel": "In hand",
+      "icons": [
+        "hand-cards"
+      ],
+      "notes": "Count the bird cards in your hand.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "cards",
+      "similarityGroup": "cards-in-hand",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-food-in-supply",
+      "title": "Food in personal supply",
+      "cardLabel": "In personal supply",
+      "icons": [
+        "food-any"
+      ],
+      "notes": "Count the food tokens in your personal supply (not cached on birds).",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-supply",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "eur-filled-columns",
+      "title": "Filled columns",
+      "cardLabel": "Filled columns",
+      "icons": [
+        "column"
+      ],
+      "notes": "Count columns that have a bird in all three habitats.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "european",
+        "credit": null
+      },
+      "requiresSets": [
+        "european"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "tableau",
+      "similarityGroup": "columns",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-invertebrate-in-cost",
+      "title": "Invertebrates in food costs",
+      "cardLabel": "In food cost of your birds",
+      "icons": [
+        "food-invertebrate"
+      ],
+      "notes": "Count the invertebrate symbols in the food costs of your birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-symbol-in-cost",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-fish-rodent-in-cost",
+      "title": "Fish + rodents in food costs",
+      "cardLabel": "In food cost of your birds",
+      "icons": [
+        "food-fish",
+        "plus",
+        "food-rodent"
+      ],
+      "notes": "Count the fish and rodent symbols in the food costs of your birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-symbol-in-cost",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-fruit-seed-in-cost",
+      "title": "Fruit + seeds in food costs",
+      "cardLabel": "In food cost of your birds",
+      "icons": [
+        "food-fruit",
+        "plus",
+        "food-seed"
+      ],
+      "notes": "Count the fruit and seed symbols in the food costs of your birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-symbol-in-cost",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-cubes-play-a-bird",
+      "title": "Cubes on \"play a bird\"",
+      "cardLabel": "Cubes on \"play a bird\"",
+      "icons": [
+        "action-cube"
+      ],
+      "notes": "Count the action cubes you placed on \"play a bird\" this round.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "actions",
+      "similarityGroup": "action-cubes",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-beak-right",
+      "title": "Beak pointing right",
+      "cardLabel": "Beak pointing right",
+      "icons": [
+        "beak-right"
+      ],
+      "notes": "Count your birds whose beak points to the right in the card art.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-art",
+      "similarityGroup": "beak-direction",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-beak-left",
+      "title": "Beak pointing left",
+      "cardLabel": "Beak pointing left",
+      "icons": [
+        "beak-left"
+      ],
+      "notes": "Count your birds whose beak points to the left in the card art.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-art",
+      "similarityGroup": "beak-direction",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-worth-le3",
+      "title": "Birds worth 3 or less",
+      "cardLabel": "Worth ≤3",
+      "icons": [
+        "bird-card",
+        "points-feather"
+      ],
+      "notes": "Count your birds worth 3 points or fewer.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-threshold",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "oce-no-goal",
+      "title": "No goal",
+      "cardLabel": "No goal",
+      "icons": [
+        "no-goal"
+      ],
+      "notes": "No goal this round; nobody scores it. Only drawn when 'Allow No Goal' is on.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "oceania",
+        "credit": null
+      },
+      "requiresSets": [
+        "oceania"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "special",
+      "similarityGroup": "no-goal",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-on-nest-symbols",
+      "title": "Tokens on nest symbols",
+      "cardLabel": "On",
+      "icons": [
+        "duet-token",
+        "nest-bowl",
+        "nest-cavity",
+        "nest-ground",
+        "nest-platform"
+      ],
+      "notes": "Count your duet tokens on map spaces showing a nest symbol.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-symbols",
+      "similarityGroup": "duet-on-symbol",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-on-food-symbols",
+      "title": "Tokens on food symbols",
+      "cardLabel": "On",
+      "icons": [
+        "duet-token",
+        "food-fish",
+        "food-fruit",
+        "food-rodent",
+        "food-seed",
+        "food-invertebrate"
+      ],
+      "notes": "Count your duet tokens on map spaces showing a food symbol.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-symbols",
+      "similarityGroup": "duet-on-symbol",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-matching-pairs",
+      "title": "Tokens on matching pairs",
+      "cardLabel": "On pairs of matching symbols",
+      "icons": [
+        "duet-token"
+      ],
+      "notes": "Count pairs of your duet tokens on spaces with the same symbol (for example two tokens on fish spaces).",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-symbols",
+      "similarityGroup": "duet-matching",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-on-map-edge",
+      "title": "Tokens on edge of map",
+      "cardLabel": "On edge of map",
+      "icons": [
+        "duet-token",
+        "map-edge"
+      ],
+      "notes": "Count your duet tokens on spaces along the edge of the map.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-position",
+      "similarityGroup": "duet-edge",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-not-on-map-edge",
+      "title": "Tokens not on edge of map",
+      "cardLabel": "Not on edge of map",
+      "icons": [
+        "duet-token",
+        "map-edge",
+        "not"
+      ],
+      "notes": "Count your duet tokens on spaces away from the map's edge.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-position",
+      "similarityGroup": "duet-edge",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-rows-with-token",
+      "title": "Rows with your token",
+      "cardLabel": "Horizontal rows with at least one of your",
+      "icons": [
+        "row",
+        "duet-token"
+      ],
+      "notes": "Count the horizontal map rows that hold at least one of your duet tokens.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-position",
+      "similarityGroup": "duet-rows",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-any-one-row",
+      "title": "Tokens in any one row",
+      "cardLabel": "In any one horizontal row",
+      "icons": [
+        "duet-token",
+        "row"
+      ],
+      "notes": "Count your duet tokens in your best single horizontal map row.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-position",
+      "similarityGroup": "duet-rows",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-in-forest",
+      "title": "Tokens in forest",
+      "cardLabel": "In",
+      "icons": [
+        "duet-token",
+        "habitat-forest"
+      ],
+      "notes": "Count your duet tokens on forest spaces.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-habitat",
+      "similarityGroup": "duet-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-in-grassland",
+      "title": "Tokens in grassland",
+      "cardLabel": "In",
+      "icons": [
+        "duet-token",
+        "habitat-grassland"
+      ],
+      "notes": "Count your duet tokens on grassland spaces.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-habitat",
+      "similarityGroup": "duet-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-in-wetland",
+      "title": "Tokens in wetland",
+      "cardLabel": "In",
+      "icons": [
+        "duet-token",
+        "habitat-wetland"
+      ],
+      "notes": "Count your duet tokens on wetland spaces.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-habitat",
+      "similarityGroup": "duet-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-total-on-map",
+      "title": "Total tokens on map",
+      "cardLabel": "Total on map",
+      "icons": [
+        "duet-token"
+      ],
+      "notes": "Count all your duet tokens on the map.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-total",
+      "similarityGroup": "duet-total",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "asia-duet-fewest-on-bonus",
+      "title": "Fewest tokens on bonus spaces",
+      "cardLabel": "Fewest … on bonus spaces",
+      "icons": [
+        "duet-token",
+        "bonus-card"
+      ],
+      "notes": "The player with the fewest duet tokens on bonus spaces wins this goal.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "asia",
+        "credit": null
+      },
+      "requiresSets": [
+        "asia"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "duet"
+      ],
+      "scoringSides": [],
+      "category": "duet-total",
+      "similarityGroup": "duet-bonus",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-different-point-values",
+      "title": "Different point values",
+      "cardLabel": "Different point values on birds",
+      "icons": [
+        "points-feather"
+      ],
+      "notes": "Count how many different point values appear among your birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-values",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-even-points",
+      "title": "Birds worth even points",
+      "cardLabel": "Birds worth even points (0, 2, 4, 6, 8)",
+      "icons": [
+        "points-feather"
+      ],
+      "notes": "Count your birds worth 0, 2, 4, 6 or 8 points.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-parity",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-odd-points",
+      "title": "Birds worth odd points",
+      "cardLabel": "Birds worth odd points (1, 3, 5, 7, 9)",
+      "icons": [
+        "points-feather"
+      ],
+      "notes": "Count your birds worth 1, 3, 5, 7 or 9 points.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-parity",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-total-egg-limits",
+      "title": "Total of egg limits",
+      "cardLabel": "Total of egg limits (blue side: ÷5)",
+      "icons": [
+        "egg"
+      ],
+      "notes": "Add up the egg limits of your birds. On the blue side, divide the total by 5 and round down.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "egg-limits",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-hummingbird-points",
+      "title": "Hummingbird points",
+      "cardLabel": "Hummingbird points",
+      "icons": [
+        "hummingbird",
+        "points-feather"
+      ],
+      "notes": "Count the hummingbird points you'd score right now.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-points",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-lane-bee",
+      "title": "Hummingbird bee lane",
+      "cardLabel": "",
+      "icons": [
+        "symbol-bee"
+      ],
+      "notes": "Compare how far your marker has climbed in the bee lane of your hummingbird track.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-lane-drop",
+      "title": "Hummingbird orange drop lane",
+      "cardLabel": "",
+      "icons": [
+        "symbol-drop"
+      ],
+      "notes": "Compare how far your marker has climbed in the orange drop lane of your hummingbird track.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-lane-diamond",
+      "title": "Hummingbird diamond lane",
+      "cardLabel": "",
+      "icons": [
+        "symbol-diamond"
+      ],
+      "notes": "Compare how far your marker has climbed in the diamond lane of your hummingbird track.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-lane-gem",
+      "title": "Hummingbird green gem lane",
+      "cardLabel": "",
+      "icons": [
+        "symbol-gem"
+      ],
+      "notes": "Compare how far your marker has climbed in the green gem lane of your hummingbird track.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ame-lane-flower",
+      "title": "Hummingbird purple flower lane",
+      "cardLabel": "",
+      "icons": [
+        "symbol-flower"
+      ],
+      "notes": "Compare how far your marker has climbed in the purple flower lane of your hummingbird track.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "official",
+        "set": "americas",
+        "credit": null
+      },
+      "requiresSets": [
+        "americas"
+      ],
+      "requiresModules": [
+        "hummingbirds"
+      ],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "expansion-mechanic",
+      "similarityGroup": "hummingbird-lane",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    }
+  ]
+}

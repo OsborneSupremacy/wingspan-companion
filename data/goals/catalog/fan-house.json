@@ -1,0 +1,64 @@
+{
+  "goals": [
+    {
+      "id": "fan-odd-duck",
+      "title": "Odd Duck",
+      "cardLabel": "'Odd duck'",
+      "icons": [],
+      "notes": "Count your birds with odd point values; subtract 1 for each bird with an even point value.",
+      "friendlyVariant": "Even-valued birds don't subtract.",
+      "tiebreaker": "Highest single odd-valued bird.",
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "Fan-made card (creator unknown)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-parity",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "fan-birds-of-a-letter",
+      "title": "Birds of a Letter",
+      "cardLabel": "'Birds of a letter'",
+      "icons": [],
+      "notes": "Most birds whose common names start with the same letter. Ignore Common, Great and Lesser.",
+      "friendlyVariant": "Any word in the name can supply the letter.",
+      "tiebreaker": "Second-largest same-letter group.",
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "Fan-made card (creator unknown)"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-letter",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    }
+  ]
+}

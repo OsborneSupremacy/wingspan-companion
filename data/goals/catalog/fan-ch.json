@@ -1,0 +1,969 @@
+{
+  "goals": [
+    {
+      "id": "ch-total-cached-food",
+      "title": "Total cached food",
+      "cardLabel": "Total cached food",
+      "icons": [
+        "food-cached"
+      ],
+      "notes": "Count all food cached on your birds.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "cached-food",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-total-predators",
+      "title": "Total predators",
+      "cardLabel": "Total",
+      "icons": [
+        "predator"
+      ],
+      "notes": "Count your predator birds (powers marked with the predator symbol).",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "predators",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-lowest-total-wingspan",
+      "title": "Lowest total wingspan",
+      "cardLabel": "Lowest total",
+      "icons": [
+        "wingspan"
+      ],
+      "notes": "Add up the wingspans of your birds; the lowest total wins.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "wingspan-total",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-highest-total-wingspan",
+      "title": "Highest total wingspan",
+      "cardLabel": "Highest total",
+      "icons": [
+        "wingspan"
+      ],
+      "notes": "Add up the wingspans of your birds; the highest total wins.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "wingspan-total",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-wingspan-ge65",
+      "title": "Wingspans of 65 cm or more",
+      "cardLabel": "With wingspans ≥65 cm",
+      "icons": [
+        "bird-card",
+        "wingspan"
+      ],
+      "notes": "Count your birds with a wingspan of 65 cm or more.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "wingspan-threshold",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-wingspan-le30",
+      "title": "Wingspans of 30 cm or less",
+      "cardLabel": "With wingspans ≤30 cm",
+      "icons": [
+        "bird-card",
+        "wingspan"
+      ],
+      "notes": "Count your birds with a wingspan of 30 cm or less.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "wingspan-threshold",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-colours-in-names",
+      "title": "Colours in their names",
+      "cardLabel": "With colours in their names",
+      "icons": [
+        "bird-card"
+      ],
+      "notes": "Count your birds whose common name includes a colour (e.g. Blue Jay).",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-colour",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-named-after-person",
+      "title": "Named after a person",
+      "cardLabel": "Named after a person",
+      "icons": [
+        "bird-card"
+      ],
+      "notes": "Count your birds whose common name honours a person (e.g. Cooper's Hawk).",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-person",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-geography-names",
+      "title": "Geography terms in names",
+      "cardLabel": "With geography terms in their names",
+      "icons": [
+        "bird-card"
+      ],
+      "notes": "Count your birds whose name includes a place or landform (e.g. American, Mountain, Prairie).",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-geography",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-multi-habitat",
+      "title": "Can live in multiple habitats",
+      "cardLabel": "That can live in multiple habitats",
+      "icons": [
+        "bird-card"
+      ],
+      "notes": "Count your birds whose cards show more than one habitat.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "habitat",
+      "similarityGroup": "multi-habitat",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-card-drawing-powers",
+      "title": "Card-drawing powers",
+      "cardLabel": "With card drawing powers",
+      "icons": [
+        "bird-card",
+        "hand-cards"
+      ],
+      "notes": "Count your birds whose power lets you draw cards.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-effect-draw",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-give-to-others",
+      "title": "Give something to others",
+      "cardLabel": "That give something to others",
+      "icons": [
+        "bird-card"
+      ],
+      "notes": "Count your birds whose power gives something to other players.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-effect-give",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-eggs-one-column",
+      "title": "Eggs in one column",
+      "cardLabel": "Total eggs in one column",
+      "icons": [
+        "egg",
+        "column"
+      ],
+      "notes": "Count the eggs in your best single column.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "eggs-in-column",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-most-bonus-cards",
+      "title": "Most bonus cards",
+      "cardLabel": "Most bonus cards",
+      "icons": [
+        "bonus-card"
+      ],
+      "notes": "Count the bonus cards you hold.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "cards",
+      "similarityGroup": "bonus-cards",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-pink-teal-yellow-powers",
+      "title": "Pink, teal or yellow powers",
+      "cardLabel": "Pink, teal or yellow powers",
+      "icons": [
+        "power-pink",
+        "power-teal",
+        "power-yellow"
+      ],
+      "notes": "Count your birds with pink (between turns), teal (round end) or yellow (game end) powers.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "power-color",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-single-food-type-2plus",
+      "title": "2+ food, one type only",
+      "cardLabel": "With food cost of 2+ & only 1 type",
+      "icons": [
+        "bird-card",
+        "food-any"
+      ],
+      "notes": "Count your birds whose cost is 2 or more food, all of a single type.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "food",
+      "similarityGroup": "food-cost-shape",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-ducks-in-a-row",
+      "title": "Get Your Ducks in a Row",
+      "cardLabel": "'Get your ducks in a row'",
+      "icons": [],
+      "notes": "Most duck-like birds in any single row; they don't need to be next to each other. Grebes, loons, coots and anything at least two players agree looks duck-ish all count.",
+      "friendlyVariant": null,
+      "tiebreaker": "Longest unbroken run in a row.",
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "duck",
+      "difficulty": null,
+      "birdShare": 0.06,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-sitting-duck",
+      "title": "Sitting Duck",
+      "cardLabel": "'Sitting duck'",
+      "icons": [],
+      "notes": "Count true ducks, plus any bird pictured sitting: on a nest, perched, or floating. Standing or flying birds don't count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-art",
+      "similarityGroup": "duck",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-bird-in-the-hand",
+      "title": "A Bird in the Hand…",
+      "cardLabel": "'A bird in the hand…'",
+      "icons": [],
+      "notes": "Score the bird cards in your hand plus each pair of birds you've played. Any two played birds make a pair; a card showing two birds is a pair by itself.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "cards",
+      "similarityGroup": "cards-in-hand",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-cold-turkey",
+      "title": "Cold Turkey",
+      "cardLabel": "'Cold turkey'",
+      "icons": [],
+      "notes": "+1 for each unspent egg, food and card in your supply (cached food excluded). −2 for every bird you've played so far. Highest total wins.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "resources",
+      "similarityGroup": "cold-turkey",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-as-the-crow-flies",
+      "title": "As the Crow Flies",
+      "cardLabel": "'As the crow flies'",
+      "icons": [],
+      "notes": "Count corvids: names with crow, raven, magpie, rook, jackdaw, jay or nutcracker (magpie-robins and magpie-larks too).",
+      "friendlyVariant": "Any bird pictured in flight also counts.",
+      "tiebreaker": "More habitats containing a corvid.",
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-corvid",
+      "difficulty": null,
+      "birdShare": 0.03,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-night-owl",
+      "title": "Night Owl",
+      "cardLabel": "'Night owl'",
+      "icons": [],
+      "notes": "Count birds whose names contain owl, owlet, night or frogmouth (so Scrubfowl, Junglefowl, Malleefowl and Peafowl count), plus any bird in the last three slots of a habitat. An owl-named bird in those slots counts twice.",
+      "friendlyVariant": "Any name containing the letters O, W and L counts.",
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-owl",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-eagle-eye",
+      "title": "Eagle Eye",
+      "cardLabel": "'Eagle eye'",
+      "icons": [],
+      "notes": "Count raptors by name: eagle, kite, kestrel, buzzard, vulture, harrier, osprey, merlin, caracara, hobby or condor (eagle-owls count). Birds with a tucked card count twice.",
+      "friendlyVariant": "Any name with two E's and a Y counts.",
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-raptor",
+      "difficulty": null,
+      "birdShare": 0.05,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-wild-goose-chase",
+      "title": "A Wild Goose Chase",
+      "cardLabel": "'A wild goose chase'",
+      "icons": [],
+      "notes": "Count geese, swans, and birds with a wild food symbol in their cost.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-goose",
+      "difficulty": null,
+      "birdShare": 0.18,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-chicken-and-egg",
+      "title": "Chicken & Egg",
+      "cardLabel": "'Chicken & egg'",
+      "icons": [],
+      "notes": "Count birds with an egg limit of 1 that have an egg. Red Junglefowl is the one exception allowed, and it counts twice.",
+      "friendlyVariant": "Birds with an egg limit of 2 holding exactly one egg also count.",
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "eggs",
+      "similarityGroup": "egg-limit-1",
+      "difficulty": null,
+      "birdShare": 0.08,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-early-bird",
+      "title": "Early Bird Gets the Worm",
+      "cardLabel": "'Early bird gets the worm'",
+      "icons": [],
+      "notes": "Count birds in the first two slots of each row that have an invertebrate in their cost (wild doesn't count). An outright winner also gains one invertebrate.",
+      "friendlyVariant": null,
+      "tiebreaker": "Most invertebrate symbols.",
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green"
+      ],
+      "category": "food",
+      "similarityGroup": "food-symbol-in-cost",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-little-birdie",
+      "title": "A Little Birdie Told Me",
+      "cardLabel": "'A little birdie told me'",
+      "icons": [],
+      "notes": "Count birds with a wingspan of 20 cm or less. Birds with a '*' wingspan count.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "wingspan-threshold",
+      "difficulty": null,
+      "birdShare": 0.14,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-two-birds-one-stone",
+      "title": "Two Birds with One Stone",
+      "cardLabel": "'Two birds with one stone'",
+      "icons": [],
+      "notes": "Count birds that let you play another bird (when played, at round end or at game end), birds that let you pay their cost with tucked cards, birds that can be played sideways across two spaces, and cards that show two birds.",
+      "friendlyVariant": "Any power that draws 2 or more cards also counts.",
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "powers",
+      "similarityGroup": "two-birds",
+      "difficulty": null,
+      "birdShare": 0.07,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-birds-of-a-feather",
+      "title": "Birds of a Feather, Flock Together",
+      "cardLabel": "'Birds of a feather, flock together'",
+      "icons": [],
+      "notes": "Score your largest group of birds that share the same point value. Where they sit doesn't matter.",
+      "friendlyVariant": null,
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "bird-attributes",
+      "similarityGroup": "point-values",
+      "difficulty": null,
+      "birdShare": null,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    },
+    {
+      "id": "ch-doves-and-hawks",
+      "title": "Doves & Hawks",
+      "cardLabel": "'Doves & hawks'",
+      "icons": [],
+      "notes": "Count birds whose names contain dove, pigeon, hawk or falcon. Kererū counts as a pigeon, the Luzon Bleeding-heart as a dove, and the Eurasian Hobby and Merlin as hawks.",
+      "friendlyVariant": "Any bird that gives something to another player or takes something from a neighbour also counts.",
+      "tiebreaker": null,
+      "source": {
+        "type": "fan",
+        "set": null,
+        "credit": "CH — fan-made end-of-round goal tiles v3.0"
+      },
+      "requiresSets": [],
+      "requiresModules": [],
+      "modes": [
+        "standard",
+        "duet"
+      ],
+      "scoringSides": [
+        "green",
+        "blue"
+      ],
+      "category": "names-and-novelty",
+      "similarityGroup": "name-raptor",
+      "difficulty": null,
+      "birdShare": 0.05,
+      "status": "approved",
+      "needsReview": false,
+      "reviewNotes": null
+    }
+  ]
+}
