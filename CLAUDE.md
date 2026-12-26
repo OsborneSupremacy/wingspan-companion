@@ -18,14 +18,15 @@ Release 1 generates a balanced set of four end-of-round goals and prints them as
 | `tools/goal-gen/` | `PROMPT.md` (template for new goal batches) and batch scripts |
 | `api/` | .NET solution: `src/WingspanCompanion.Domain` (catalog, validation, generation, share links), `.Data` (DSQL access), `.Pdf` (the printable page), `.Api` (the Lambda), tests, `tools/CatalogCheck` and `tools/CatalogSeed` |
 | `db/` | Liquibase changelog for DSQL, one statement per file. Never edit a file that has been applied; add a new one |
+| `infra/` | Terraform. A new API route has to be added to `api_routes` in `locals.tf` as well as to `Function.cs` |
+| `.github/workflows/` | `ci.yml` checks pull requests and `main`; `deploy.yml` is started by hand |
+| `scripts/build-lambda.sh` | Builds the Lambda zip that Terraform deploys |
 
 Planned, not yet created (see SPEC §7):
 
 | Path | Purpose |
 |---|---|
 | `web/` | React + Vite SPA |
-| `infra/` | Terraform |
-| `.github/workflows/` | CI/CD |
 
 ## Stack and architecture
 
@@ -43,7 +44,7 @@ The owner favors serverless, scale-to-zero services and avoids always-on ones.
   - Route 53 hosted zone for `ahzborn.com` already exists.
   - The ACM certificate must be in `us-east-1`.
   - Never commit `*.tfvars` or state; the `.gitignore` already covers them.
-- **CI/CD:** GitHub Actions with AWS OIDC, no long-lived keys. Steps: build, test, catalog check, `terraform apply`, upload the SPA and invalidate CloudFront, deploy the Lambda, seed DSQL.
+- **CI/CD:** GitHub Actions with AWS OIDC, no long-lived keys. `deploy.yml` runs: test, catalog check, build the Lambda, `terraform apply` (which deploys it), Liquibase, `CatalogSeed`, invalidate CloudFront, check the live API. Add the SPA build and upload when `web/` exists.
 
 ### Reference projects (the owner's own)
 
@@ -58,6 +59,11 @@ Run these from `api/`:
 
 - Run the tests: `dotnet test WingspanCompanion.slnx` (needs Docker, for Postgres)
 - Check the catalog and drafts: `dotnet run --project tools/CatalogCheck`
+
+Run these from the repo root:
+
+- Validate the Terraform without AWS access: `./scripts/build-lambda.sh`, then `terraform -chdir=infra init -backend=false` and `terraform -chdir=infra validate`
+- Deploy `main`: `gh workflow run deploy.yml`. Only when the owner asks
 
 ## Goal catalog rules
 

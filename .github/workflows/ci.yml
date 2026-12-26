@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: Test the API and check the catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+
+      # The storage tests start Postgres in Docker, which the runner already has.
+      - name: Test
+        working-directory: api
+        run: dotnet test WingspanCompanion.slnx
+
+      - name: Check the catalog
+        working-directory: api
+        run: dotnet run --project tools/CatalogCheck
+
+  terraform:
+    name: Validate the Terraform
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: hashicorp/setup-terraform@v4
+
+      - name: Check formatting
+        run: terraform -chdir=infra fmt -check -diff
+
+      # Terraform hashes the Lambda zip even to validate, so an empty one stands in for it.
+      - name: Validate
+        run: |
+          mkdir -p api/src/WingspanCompanion.Api/bin
+          touch api/src/WingspanCompanion.Api/bin/WingspanCompanion.Api.zip
+          terraform -chdir=infra init -backend=false -input=false
+          terraform -chdir=infra validate
