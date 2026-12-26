@@ -46,3 +46,7 @@ terraform.rc
 # .NET build output
 bin/
 obj/
+
+# Frontend
+node_modules/
+web/dist/

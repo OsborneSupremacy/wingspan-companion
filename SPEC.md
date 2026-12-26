@@ -170,7 +170,7 @@ Each goal set can be written as a URL, for example
 `mode=duet` and `modules=` are added when they apply; `mode` is left out for standard games, and `side` for duet games. That makes sets reprintable and shareable without saving anything on the server.
 
 ### 5.4 Recent-goal history (Release 1)
-Kept in the browser's `localStorage`: the last N generated or printed sets. These goals are sent as `exclude[]` when the "avoid recent goals" option is on, and visitors can clear the history. History moves to the server in Phase 2.
+Kept in the browser's `localStorage`: the last 5 generated or printed sets. A swap updates the set it changed instead of adding another. These goals are sent as `exclude[]` when the "avoid recent goals" option is on, and visitors can clear the history. History moves to the server in Phase 2.
 
 ---
 
@@ -208,7 +208,9 @@ Release 1 is read-only, so the review process happens in the repo:
 ### 7.1 Frontend
 - React + Vite SPA, built to static assets in a private S3 bucket. CloudFront reaches the bucket through Origin Access Control. The bucket name is in the account-regional namespace.
 - CloudFront routes SPA paths back to `index.html`.
-- Visitor choices (sets, side, source mix) and recent history are kept in `localStorage`.
+- Visitor choices (mode, sets, source mix and options) and recent history are kept in `localStorage`. The board side isn't, because the app asks for it every time (§2).
+- The goal set on show is always the one in the address bar (§5.3), so reloading, sharing and the back button all work. Swapping a goal uses the game in the link; regenerating uses the visitor's current choices.
+- The card preview follows the PDF's layout rules (§8.2), and shares its icons.
 
 ### 7.2 API (Lambda, .NET)
 Read-only, so `GET` endpoints can be cached by CloudFront.
@@ -242,8 +244,8 @@ Read-only, so `GET` endpoints can be cached by CloudFront.
 - Everything defined in Terraform in `iac/`, following the same patterns as the owner's other apps (ses-ui). State is in the shared `bro-tfstate` bucket.
 - The Route 53 hosted zone for `ahzborn.com` belongs to the landing zone (`ahzborn-aws`), and this app reads its ID from the landing zone's state. This app adds an alias record for `wingspan`, and an ACM certificate in us-east-1.
 - GitHub repo: `OsborneSupremacy/wingspan-companion`. CI/CD with GitHub Actions and AWS OIDC, using the landing zone's `github-actions` role.
-  - **CI** runs on pull requests and `main`: tests, catalog check, Terraform formatting and validation.
-  - **Deploy** is started by hand from `main`: test, check the catalog, build the Lambda, `terraform apply`, update the schema with Liquibase, seed DSQL, invalidate CloudFront, and check the live API. The SPA build and upload will be added with the frontend.
+  - **CI** runs on pull requests and `main`: API and frontend tests, frontend build, catalog check, Terraform formatting and validation.
+  - **Deploy** is started by hand from `main`: test, check the catalog, build the Lambda, `terraform apply`, update the schema with Liquibase, seed DSQL, upload the SPA, invalidate CloudFront, and check the live site. The SPA is tested and built before anything is changed on AWS.
 - A CloudFront function serves `index.html` for SPA routes. Custom error responses would also rewrite the API's 404s.
 - API Gateway is limited to 20 requests a second (bursts of 40), to cap what a flood can cost. CloudFront's cache answers most traffic.
 - DSQL and S3 use AWS's default encryption and DSQL has no deletion protection, because all the data is public and can be rebuilt from the repo. Revisit this in Phase 2.
@@ -292,10 +294,10 @@ Before release, print a test page and check text size against real tiles. At 1 i
 ## 9. Frontend pages
 
 1. **New Game** (home)
-   - Mode (standard or duet), set selection (checkboxes, remembered), hummingbird module switch, board side switch (standard mode only), duet-goal count (duet mode), source switches, "avoid recent goals" and "allow No Goal" switches.
-   - **Generate**, which shows 4 round slots. Each slot has the goal card preview, **Lock** and **Reroll**.
+   - Mode (standard or duet), set selection (checkboxes, remembered; core is always included, and Asia is in duet mode), hummingbird module switch, board side switch (standard mode only), duet-goal count (duet mode), source switches, "avoid recent goals" and "allow No Goal" switches.
+   - **Generate**, which shows 4 round slots. Each slot has the goal card preview, its notes, **Lock** and **Swap** (which rerolls that round).
    - **Print PDF**, **Copy link**, **Regenerate all**.
-2. **Goal Browser:** filter by set, category, source, board side and difficulty. Opening a goal shows its full details, credit and print preview.
+2. **Goal Browser:** filter by set, category, source, board side and difficulty (once goals have one). Opening a goal shows its full details, credit and print preview.
 3. **About:** how it works, credits for fan goals, the unofficial-project disclaimer, and a link to Ahzborn Architects.
 
 Mobile-friendly. Printing works from any device because the PDF is made on the server.
@@ -327,4 +329,5 @@ Mobile-friendly. Printing works from any device because the PDF is made on the s
 ## 12. Open items
 
 1. **Credit for Odd Duck / Birds of a Letter:** the creator is unknown. Credit "fan-made" unless the source turns up.
-2. **Default duet goal count and difficulty range:** tune after a few games.
+2. **Playing Asia without the core set:** core goals don't list `core` in `requiresSets`, so they're always eligible, and the app shows core as always included. Decide whether to support Asia on its own.
+3. **Default duet goal count and difficulty range:** tune after a few games.

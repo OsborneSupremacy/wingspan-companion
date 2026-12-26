@@ -39,6 +39,19 @@ jobs:
         working-directory: api
         run: dotnet run --project tools/CatalogCheck
 
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Test and build the site
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
       - name: Build the Lambda
         run: ./scripts/build-lambda.sh
 
@@ -69,6 +82,7 @@ jobs:
             echo "DSQL_ENDPOINT=$(terraform -chdir=iac output -raw dsql_endpoint)"
             echo "API_ROLE_ARN=$(terraform -chdir=iac output -raw api_role_arn)"
             echo "DISTRIBUTION_ID=$(terraform -chdir=iac output -raw distribution_id)"
+            echo "SITE_BUCKET=$(terraform -chdir=iac output -raw site_bucket)"
             echo "SITE_URL=$(terraform -chdir=iac output -raw site_url)"
           } >> "$GITHUB_ENV"
 
@@ -94,17 +108,26 @@ jobs:
       - name: Load the catalog
         run: dotnet run --project api/tools/CatalogSeed -- data/goals/catalog
 
+      # Everything in assets/ has a hash in its name, so browsers can keep it for good. It goes up first,
+      # and old files are removed last, so index.html never points at a file that isn't there.
+      - name: Upload the site
+        run: |
+          aws s3 sync web/dist/assets "s3://$SITE_BUCKET/assets" --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync web/dist "s3://$SITE_BUCKET" --exclude "assets/*" --delete --cache-control "no-cache"
+          aws s3 sync web/dist/assets "s3://$SITE_BUCKET/assets" --delete --cache-control "public, max-age=31536000, immutable"
+
       - name: Clear the CloudFront cache
         run: aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
 
-      # Goes through CloudFront, API Gateway, the Lambda and DSQL. The retries cover a new domain name
+      # The API checks go through CloudFront, API Gateway, the Lambda and DSQL. The retries cover a new domain name
       # that hasn't spread yet.
-      - name: Check the live API
+      - name: Check the live site
         run: |
           check() {
             curl --fail --silent --show-error --max-time 30 --retry 10 --retry-delay 15 --retry-all-errors "$@"
           }
 
+          check "$SITE_URL/" | grep 'id="root"'
           check "$SITE_URL/api/meta"
           check --output goals.pdf "$SITE_URL/api/goal-sets/pdf?r1=core-birds-forest&r2=core-eggs-bowl&r3=core-total-birds&r4=core-egg-sets&side=green&sets=core"
           head -c 5 goals.pdf | grep -q '%PDF-'

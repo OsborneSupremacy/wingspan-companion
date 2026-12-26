@@ -3,7 +3,7 @@ An unofficial, ad-free companion web app for the board game Wingspan.
 
 Not affiliated with or endorsed by Stonemaier Games. *Wingspan* is a trademark of Stonemaier Games.
 
-**Site:** https://wingspan.ahzborn.com (planned)
+**Site:** https://wingspan.ahzborn.com
 
 The first feature generates a balanced set of four end-of-round goals for a new game and prints them as 1-inch goal cards with a notes sheet.
 
@@ -20,6 +20,7 @@ The first feature generates a balanced set of four end-of-round goals for a new 
 | `data/goals/drafts/` | Generated goals awaiting review |
 | `tools/goal-gen/` | Prompt template and scripts for generating goal batches |
 | `api/` | The .NET API, its tests, and the catalog check and seed tools |
+| `web/` | The website (React and Vite) |
 | `db/` | Database schema (Liquibase) |
 | `iac/` | Terraform for the AWS resources |
 
@@ -40,4 +41,4 @@ Then, for every deploy, run the Deploy workflow from `main`:
 gh workflow run deploy.yml --repo OsborneSupremacy/wingspan-companion
 ```
 
-It tests everything, applies the Terraform, updates the database, loads the goal catalog, and checks the live API. The first run takes longest, because it creates the certificate and the CloudFront distribution.
+It tests everything, applies the Terraform, updates the database, loads the goal catalog, uploads the website, and checks the live site. The first run takes longest, because it creates the certificate and the CloudFront distribution.
