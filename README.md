@@ -13,11 +13,11 @@ The first feature generates a balanced set of four end-of-round goals for a new 
 |---|---|
 | [`SPEC.md`](SPEC.md) | The app specification |
 | [`CLAUDE.md`](CLAUDE.md) | Working notes for Claude Code sessions |
-| `data/goals/catalog/` | Goal catalog: official goals, fan-made goals (credited), and later generated goals |
+| `data/goals/catalog/` | Goal catalog: official goals, fan-made goals (credited), and approved generated goals |
 | `assets/icons/` | Original SVG icon set used on the cards and in the app (`icons-preview.png` shows them all) |
 | `tools/catalog/` | Script that builds the catalog JSON |
 | `tools/icons/` | Scripts that draw the icons and render the preview sheet |
-| `data/goals/drafts/` | Generated goals awaiting review |
+| `data/goals/drafts/` | Generated goals awaiting review or rejected |
 | `tools/goal-gen/` | Prompt template and scripts for generating goal batches |
 | `api/` | The .NET API, its tests, and the catalog check and seed tools |
 | `web/` | The website (React and Vite) |

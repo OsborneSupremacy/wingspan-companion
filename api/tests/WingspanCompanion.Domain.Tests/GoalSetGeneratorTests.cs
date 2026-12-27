@@ -171,11 +171,13 @@ public class GoalSetGeneratorTests
     [Fact]
     public void Generate_PrefersAMixOfSources()
     {
-        var generator = new GoalSetGenerator(TestGoals.RealCatalog());
+        var catalog = TestGoals.RealCatalog();
+        var sources = catalog.Select(goal => goal.Source.Type).Distinct().Count();
+        var generator = new GoalSetGenerator(catalog);
 
         for (var seed = 0; seed < 20; seed++)
             generator.Generate(Green with { Seed = seed }).Goals
-                .Select(goal => goal.Source.Type).Distinct().Should().HaveCount(2);
+                .Select(goal => goal.Source.Type).Distinct().Should().HaveCount(sources);
     }
 
     [Theory]

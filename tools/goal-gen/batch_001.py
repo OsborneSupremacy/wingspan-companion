@@ -1,12 +1,31 @@
-"""Writes generated goal batch 001 (drafts) and a review checklist."""
+"""Writes generated goal batch 001: approved goals to the catalog, the rest to the drafts, and a review checklist."""
 import json, sys, pathlib
 
 REPO = pathlib.Path(sys.argv[1])
 DRAFTS = REPO / "data/goals/drafts"
+GENERATED = REPO / "data/goals/catalog/generated.json"
 DRAFTS.mkdir(parents=True, exist_ok=True)
 BOTH, GREEN = ["green", "blue"], ["green"]
 BATCH = "batch-001"
 goals = []
+
+# The owner's review decisions. Only the owner approves goals.
+APPROVED = {
+    "full-house", "empty-nest", "all-eggs-one-basket", "eggs-many-baskets", "feather-your-nest", "eggs-on-brown",
+    "pecking-order", "even-keel",
+    "fair-weather-friends", "full-spectrum", "safety-in-numbers", "squirrel-it-away", "clutch-performance",
+    "varied-diet", "eat-like-a-bird", "big-appetite",
+    "sweet-tooth", "mixed-neighborhood", "make-yourself-at-home", "total-tucked", "rainy-day", "spread-your-wings",
+    "cubes-lay-eggs", "top-bird",
+    "spread-eagle", "taking-flight", "mouth-full", "keep-it-short", "long-winded", "alphabet-soup", "menu-in-the-name",
+    "body-language", "size-matters", "garden-variety", "high-flyer",
+    "duet-rubbing-shoulders", "duet-island-hopping", "duet-feature-creature", "duet-habitat-hopper",
+}
+REJECTED = {"twos-company"}
+
+
+def status(slug):
+    return "approved" if slug in APPROVED else "rejected" if slug in REJECTED else "draft"
 
 
 def g(slug, title, label, notes, category, sim, measure, *, icons=(), sides=BOTH, modes=("standard", "duet"),
@@ -18,7 +37,7 @@ def g(slug, title, label, notes, category, sim, measure, *, icons=(), sides=BOTH
         "requiresSets": list(requires), "requiresModules": list(modules), "modes": list(modes),
         "scoringSides": sides if "standard" in modes else [],
         "category": category, "similarityGroup": sim, "difficulty": None, "birdShare": None,
-        "measure": measure, "status": "draft", "needsReview": False, "reviewNotes": review,
+        "measure": measure, "status": status(slug), "needsReview": False, "reviewNotes": review,
         "tags": [BATCH],
     })
 
@@ -41,7 +60,7 @@ g("empty-nest", "Empty Nest", "Empty nest",
 g("all-eggs-one-basket", "All Your Eggs in One Basket", "All your eggs in one basket",
   "Count the eggs on your single most-loaded bird.",
   "eggs", "eggs-single-bird", m("most", "egg", scope="single-bird"),
-  tiebreaker="Eggs on your second most-loaded bird.")
+  tiebreaker="Eggs on your second most-loaded bird.", sides=GREEN)
 g("eggs-many-baskets", "Eggs in Many Baskets", "Eggs in many baskets",
   "Count your birds holding exactly one egg.",
   "eggs", "eggs-exact", m("count", "bird", eggs=1),
@@ -70,7 +89,7 @@ g("fair-weather-friends", "Fair-Weather Friends", "Fair-weather friends",
 g("full-spectrum", "Full Spectrum", "Full spectrum",
   "Count complete sets of three birds: one brown-power, one pink-power and one white-power (or no-power) bird. Each bird counts in only one set.",
   "powers", "power-sets", m("custom", "bird", rule="sets of {brown, pink, white|none}"),
-  friendly="Teal and yellow powers can stand in for any color.")
+  tiebreaker="Most different power colors among your birds.", friendly="Teal and yellow powers can stand in for any color.")
 g("safety-in-numbers", "Safety in Numbers", "Safety in numbers",
   "Count your birds whose power tucks cards, whether or not anything is tucked under them yet.",
   "powers", "power-effect-tuck", m("count", "bird", powerEffect="tuck"))
@@ -106,7 +125,7 @@ g("mixed-neighborhood", "Mixed Neighborhood", "Sets of",
 g("make-yourself-at-home", "Make Yourself at Home", "Make yourself at home",
   "Count your birds with star (wild) nests.",
   "nests", "nest-type-star", m("count", "bird", nestType="star"),
-  friendly="Birds with no nest also count.")
+  friendly="Birds with no nest also count.", tiebreaker="Most eggs on those birds.")
 
 # ---------------- cards, resources, actions
 g("total-tucked", "Total tucked cards", "Total",
@@ -118,7 +137,7 @@ g("rainy-day", "Saving for a Rainy Day", "Saving for a rainy day",
 g("spread-your-wings", "Spread Your Wings", "Spread your wings",
   "Count how many different actions you took this round: play a bird, gain food, lay eggs, draw cards (at most 4).",
   "actions", "action-variety", m("custom", "action-cube", scope="round", rule="distinct action rows used"),
-  tiebreaker="More cubes on \"play a bird\".")
+  tiebreaker="More cubes on \"play a bird\".", sides=GREEN)
 g("cubes-lay-eggs", "Cubes on \"lay eggs\"", "Cubes on \"lay eggs\"",
   "Count the action cubes you placed on \"lay eggs\" this round.",
   "actions", "action-cubes", m("count", "action-cube", scope="round", action="lay-eggs"), icons=["action-cube", "egg"])
@@ -127,7 +146,7 @@ g("cubes-lay-eggs", "Cubes on \"lay eggs\"", "Cubes on \"lay eggs\"",
 g("top-bird", "Top Bird", "Top bird",
   "Score the point value of your single most valuable bird.",
   "bird-attributes", "point-max", m("most", "bird", attribute="points"),
-  tiebreaker="Your second most valuable bird.")
+  tiebreaker="Your second most valuable bird.", sides=GREEN)
 g("spread-eagle", "Spread Eagle", "Spread eagle",
   "Your single widest wingspan wins. '*' wingspans don't count.",
   "bird-attributes", "wingspan-max", m("most", "bird", attribute="wingspan"), sides=GREEN,
@@ -157,7 +176,7 @@ g("long-winded", "Long-Winded", "Long-winded",
 g("alphabet-soup", "Alphabet Soup", "Alphabet soup",
   "Count how many different letters start your birds' common names. Ignore Common, Great and Lesser.",
   "names-and-novelty", "name-letter", m("custom", "bird", rule="distinct first letters"),
-  friendly="Any word in a name can supply its letter.")
+  sides=GREEN, friendly="Any word in a name can supply its letter.")
 g("menu-in-the-name", "Menu in the Name", "Menu in the name",
   "Count your birds whose common name includes another (non-bird) animal: Flycatcher, Kingfisher, Oystercatcher, Bee-eater, Snail Kite.",
   "names-and-novelty", "name-animal", m("count", "bird", nameRule="contains non-bird animal"),
@@ -179,7 +198,7 @@ g("garden-variety", "Garden Variety", "Garden variety",
 g("high-flyer", "High Flyer", "High flyer",
   "Count how far your furthest-advanced marker has climbed on your hummingbird track.",
   "expansion-mechanic", "hummingbird-lane", m("most", "lane-position", scope="hummingbird-track"),
-  tiebreaker="Your second-highest marker.", **H)
+  tiebreaker="Your second-highest marker.", sides=GREEN, **H)
 
 # ---------------- duet board (duet mode only)
 D = dict(modes=("duet",), requires=["asia"])
@@ -201,19 +220,30 @@ g("duet-habitat-hopper", "Habitat Hopper", "Habitat hopper",
 # ---------------- checks
 ids = [x["id"] for x in goals]
 assert len(ids) == len(set(ids))
+assert {f"gen-{slug}" for slug in APPROVED | REJECTED} <= set(ids)
+assert not APPROVED & REJECTED
 for x in goals:
     assert x["notes"] and x["measure"] and x["modes"]
     assert len(x["cardLabel"]) <= 44, x["id"]
     if "standard" in x["modes"]:
         assert x["scoringSides"], x["id"]
 
-(DRAFTS / f"{BATCH}.json").write_text(json.dumps({"goals": goals}, indent=2, ensure_ascii=False) + "\n")
+
+
+def write(path, batch):
+    path.write_text(json.dumps({"goals": batch}, indent=2, ensure_ascii=False) + "\n")
+
+
+# generated.json holds every batch's approved goals, so keep the ones from other batches.
+others = [x for x in json.loads(GENERATED.read_text())["goals"] if BATCH not in x["tags"]] if GENERATED.exists() else []
+write(GENERATED, others + [x for x in goals if x["status"] == "approved"])
+write(DRAFTS / f"{BATCH}.json", [x for x in goals if x["status"] != "approved"])
 
 # review checklist
 lines = [f"# Goal review: {BATCH}", "",
-         f"{len(goals)} generated goals, all `draft`. To approve a goal, tick its box here (or tell Claude) and set",
-         "`status` to `approved` in the JSON; approved goals move to `data/goals/catalog/generated.json`.",
-         "Rejected goals get `status: rejected` and stay in the batch file for the record.", ""]
+         f"{len(goals)} generated goals: {len(APPROVED)} approved and {len(REJECTED)} rejected by the owner. A ticked box means approved. "
+         "Decisions are recorded in `tools/goal-gen/batch_001.py`, which writes approved goals to `data/goals/catalog/generated.json` "
+         "and leaves the rest in the batch file.", ""]
 section = None
 for x in goals:
     if x["category"] != section:
@@ -221,9 +251,11 @@ for x in goals:
         lines += ["", f"## {section}", ""]
     meta = []
     meta.append("duet only" if x["modes"] == ["duet"] else ("green only" if x["scoringSides"] == ["green"] else "green + blue"))
+    if x["status"] == "rejected":
+        meta.append("**rejected**")
     if x["requiresSets"]:
         meta.append("needs " + ", ".join(x["requiresSets"] + x["requiresModules"]))
-    lines.append(f"- [ ] **{x['title']}** (`{x['id']}`, {'; '.join(meta)})  ")
+    lines.append(f"- [{'x' if x['status'] == 'approved' else ' '}] **{x['title']}** (`{x['id']}`, {'; '.join(meta)})  ")
     lines.append(f"  {x['notes']}  ")
     if x["tiebreaker"]:
         lines.append(f"  *Tie:* {x['tiebreaker']}  ")

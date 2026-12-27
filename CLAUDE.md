@@ -10,8 +10,8 @@ Release 1 generates a balanced set of four end-of-round goals and prints them as
 | Path | Purpose |
 |---|---|
 | `SPEC.md` | Specification |
-| `data/goals/catalog/*.json` | Approved goals: `official.json`, `fan-ch.json`, `fan-house.json` (later `generated.json`) |
-| `data/goals/drafts/` | Generated goal batches awaiting review, each with a `-review.md` checklist |
+| `data/goals/catalog/*.json` | Approved goals: `official.json`, `fan-ch.json`, `fan-house.json`, `generated.json` |
+| `data/goals/drafts/` | Generated goals awaiting review or rejected, each batch with a `-review.md` checklist |
 | `assets/icons/*.svg` | Original icon set (44 icons), used by the frontend and the PDF |
 | `tools/catalog/build_catalog.py` | Builds the official and fan catalog JSON |
 | `tools/icons/` | `build_icons.py` draws the icons; `icon_preview.py` renders a review sheet |
