@@ -210,7 +210,7 @@ Release 1 is read-only, so the review process happens in the repo:
 - React + Vite SPA, built to static assets in a private S3 bucket. CloudFront reaches the bucket through Origin Access Control. The bucket name is in the account-regional namespace.
 - CloudFront routes SPA paths back to `index.html`.
 - Visitor choices (mode, sets, source mix and options) and recent history are kept in `localStorage`. The board side isn't, because the app asks for it every time (§2).
-- The goal set on show is always the one in the address bar (§5.3), so reloading, sharing and the back button all work. Swapping a goal uses the game in the link; regenerating uses the visitor's current choices.
+- The goal set on show is always the one in the address bar (§5.3), so reloading, sharing and the back button all work. Swapping a goal uses the game in the link; regenerating uses the visitor's current choices. Opening a link fills in the form with the link's mode, side, sets and modules, so regenerating stays with that game unless the visitor changes it. The visitor's saved choices aren't touched until they change something in the form.
 - The card preview follows the PDF's layout rules (§8.2), and shares its icons.
 
 ### 7.2 API (Lambda, .NET)

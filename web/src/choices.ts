@@ -45,6 +45,17 @@ export function toGame(choices: Choices): Game {
   };
 }
 
+/** The same choices, changed to describe this game. Core, and Asia in duet mode, are implied by toGame. */
+export function withGame(choices: Choices, { mode, side, sets, modules }: Game): Choices {
+  return {
+    ...choices,
+    mode,
+    side,
+    sets: sets.filter((set) => set !== "core" && !(set === "asia" && mode === "duet")),
+    hummingbirds: modules.includes("hummingbirds"),
+  };
+}
+
 export function loadChoices(): Choices {
   const saved = read(CHOICES_KEY);
   if (typeof saved !== "object" || saved === null) return DEFAULT_CHOICES;
