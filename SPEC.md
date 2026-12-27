@@ -1,7 +1,7 @@
 # Wingspan Companion — Specification
 
 **Site:** https://wingspan.ahzborn.com
-**Status:** Draft v0.6 (2026-12-26). First generated goal batch drafted.
+**Status:** Draft v0.7 (2026-12-27). First generated goal batch reviewed.
 **Repo:** https://github.com/OsborneSupremacy/wingspan-companion
 **Owner:** Ben Osborne
 
@@ -120,15 +120,16 @@ Goals have a lot of freedom: they can include subtraction, tiebreakers and frien
 | Fan-made goals | Transcribed from the owner's fan sheets: `fan-ch.json` (CH's tiles v3.0) and `fan-house.json` (Odd Duck, Birds of a Letter). Each is credited, and the notes are in our own words. |
 | Generated goals | Claude generates them in batches, using the official and fan goals as reference (§6). Each one starts as `draft` and is reviewed by the owner. Like the fan goals, every generated goal **must** come with notes. |
 
-### 4.1 Initial catalog (v0.1, 2026-12-26)
+### 4.1 Initial catalog (v0.2, 2026-12-27)
 
 | File | Goals | Breakdown | Needs review |
 |---|---|---|---|
 | `official.json` | 56 | core 16 · european 10 · oceania 8 · asia (duet) 12 · americas 10 | 0 |
 | `fan-ch.json` | 30 | 16 "basic" + 14 "something a bit different" | 0 |
 | `fan-house.json` | 2 | Odd Duck, Birds of a Letter | 0 |
+| `generated.json` | 39 | batch 001: 35 for both modes + 4 duet-only | 0 |
 
-76 goals work in both modes and 12 are duet-only. Goals marked `needsReview` stay in the catalog, but the generator skips them until they're cleared (none are flagged now). Their `reviewNotes` say what to confirm. In Release 1, `difficulty` is blank and gets set during review.
+111 goals work in both modes and 16 are duet-only. Goals marked `needsReview` stay in the catalog, but the generator skips them until they're cleared (none are flagged now). Their `reviewNotes` say what to confirm. In Release 1, `difficulty` is blank and gets set during review.
 
 **Content rules for the public site:** the catalog stores each goal's rules in our own words, not scans or official artwork. All card art and icons are original (§8.2).
 
@@ -184,8 +185,8 @@ Release 1 is read-only, so the review process happens in the repo:
    - a `measure`, a `tiebreaker` where ties are likely, and a `friendlyVariant` where it helps
    - `birdShare` only when it can be worked out from bird data; otherwise `null` (filled in later by the Phase 2 difficulty work)
 
-   The prompt template is `tools/goal-gen/PROMPT.md`. Batch 001 (40 goals) is in `data/goals/drafts/`, with a review checklist.
-2. **Review:** the owner sets each goal's `status` to `approved` or `rejected` and edits text, difficulty or icons as needed. Approved goals move to `data/goals/catalog/*.json` (one file per source or set).
+   The prompt template is `tools/goal-gen/PROMPT.md`. The owner reviewed batch 001 (40 goals) on 2026-12-27: 39 approved, 1 rejected. Its checklist is in `data/goals/drafts/`.
+2. **Review:** the owner sets each goal's `status` to `approved` or `rejected` and edits text, difficulty or icons as needed. Decisions are recorded in the batch script, which moves approved goals to `data/goals/catalog/generated.json`. Rejected goals stay in the batch file for the record.
 3. **Validate:** a CI step (a .NET console app, `api/tools/CatalogCheck`) runs the checks from §3 and flags possible duplicates (similar titles or measures).
 4. **Seed:** each deploy runs `api/tools/CatalogSeed`, which makes DSQL match the approved catalog: it upserts goals by `id` and removes any that are no longer there. It's safe to run again.
 
