@@ -89,6 +89,31 @@ it("swaps for the game the link describes, not the one in the form", async () =>
   expect(requests[0]!.get("side")).toBe("green");
 });
 
+it.each([
+  ["side=green&sets=core,americas&modules=hummingbirds", { mode: "standard", side: "green", sets: "core,americas", modules: "hummingbirds" }],
+  ["mode=duet&sets=core,asia", { mode: "duet", sets: "core,asia" }],
+])("regenerates for the link's game: %s", async (game, expected) => {
+  const saved = JSON.stringify({ mode: "standard", sets: ["european"], avoidRecent: false });
+  localStorage.setItem("choices", saved);
+  const user = await open(`/game?r1=a&r2=b&r3=c&r4=d&${game}`);
+  expect(screen.queryByText(/made for a different game/)).toBeNull();
+
+  next = ["e", "f", "g", "h"];
+  await click(user, "Regenerate all");
+
+  await waitFor(() => expect(titles()).toEqual(["Goal e", "Goal f", "Goal g", "Goal h"]));
+  expect(Object.fromEntries(requests[0]!)).toMatchObject(expected);
+  expect(localStorage.getItem("choices")).toBe(saved);
+});
+
+it("saves the choices once the visitor changes one", async () => {
+  const user = await open(SET);
+  expect(localStorage.getItem("choices")).toBeNull();
+
+  await user.click(screen.getByRole("checkbox", { name: "Oceania Expansion" }));
+  expect(JSON.parse(localStorage.getItem("choices")!)).toMatchObject({ sets: ["oceania"] });
+});
+
 it("keeps locked goals when regenerating", async () => {
   const user = await open(SET);
 

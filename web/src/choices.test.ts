@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { DEFAULT_CHOICES, loadChoices, loadRecent, rememberSet, saveChoices, toGame } from "./choices";
+import { DEFAULT_CHOICES, loadChoices, loadRecent, rememberSet, saveChoices, toGame, withGame } from "./choices";
+import type { Game } from "./game";
 
 beforeEach(() => localStorage.clear());
 
@@ -19,6 +20,25 @@ describe("toGame", () => {
     const choices = { ...DEFAULT_CHOICES, hummingbirds: true };
     expect(toGame(choices).modules).toEqual([]);
     expect(toGame({ ...choices, sets: ["americas"] }).modules).toEqual(["hummingbirds"]);
+  });
+});
+
+describe("withGame", () => {
+  const mine = { ...DEFAULT_CHOICES, sets: ["european"], hummingbirds: true, avoidRecent: false };
+
+  it.each<Game>([
+    { mode: "standard", side: "blue", sets: ["core", "americas"], modules: ["hummingbirds"] },
+    { mode: "standard", side: "green", sets: ["core", "americas"], modules: [] },
+    { mode: "duet", side: null, sets: ["core", "oceania", "asia"], modules: [] },
+  ])("describes the game, and keeps the other choices: %o", (game) => {
+    const choices = withGame(mine, game);
+    expect(toGame(choices)).toEqual(game);
+    expect(choices.avoidRecent).toBe(false);
+  });
+
+  it("doesn't leave Asia ticked when a duet game becomes a standard one", () => {
+    const duet = withGame(mine, { mode: "duet", side: null, sets: ["core", "asia"], modules: [] });
+    expect(toGame({ ...duet, mode: "standard" }).sets).toEqual(["core"]);
   });
 });
 

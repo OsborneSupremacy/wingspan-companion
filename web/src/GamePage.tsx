@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, type GenerateRequest, generateGoals } from "./api";
 import { ChoicesForm } from "./ChoicesForm";
-import { type Choices, clearRecent, loadChoices, loadRecent, rememberSet, saveChoices, toGame } from "./choices";
+import { type Choices, clearRecent, loadChoices, loadRecent, rememberSet, saveChoices, toGame, withGame } from "./choices";
 import { describeGame, type Game, type Goal, isPlayable, readLink, ROUNDS, type SourceType, writeLink } from "./game";
 import { GoalCard, GoalNotes } from "./GoalCard";
 import { Link, navigate } from "./navigation";
@@ -15,7 +15,9 @@ export function GamePage({ goals, query }: { goals: Goal[]; query: string }) {
   const found = link?.goalIds.map((id) => goals.find((goal) => goal.id === id)) ?? [];
   const shown = link && found.every((goal) => goal !== undefined) ? found : null;
 
-  const [choices, setChoices] = useState<Choices>(() => ({ ...loadChoices(), side: link?.side ?? null }));
+  // A link's game fills in the form, so regenerating makes another set for that game. It isn't saved until the
+  // visitor changes something, so opening someone else's link leaves their own choices alone.
+  const [choices, setChoices] = useState<Choices>(() => (link ? withGame(loadChoices(), link) : loadChoices()));
   const [recent, setRecent] = useState(loadRecent);
   const [locked, setLocked] = useState<string[]>([]);
   // Goals swapped out on this visit, newest first, so that swapping again doesn't bring them back.
@@ -25,8 +27,6 @@ export function GamePage({ goals, query }: { goals: Goal[]; query: string }) {
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-
-  useEffect(() => saveChoices(choices), [choices]);
 
   // A message about the last goal set would be wrong for a new one.
   useEffect(() => {
@@ -222,6 +222,7 @@ export function GamePage({ goals, query }: { goals: Goal[]; query: string }) {
       choices={choices}
       onChange={(next) => {
         setChoices(next);
+        saveChoices(next);
         setError(null);
       }}
       sources={sources}
